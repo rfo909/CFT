@@ -32,9 +32,18 @@
 	keyword="Unknown"
 	manuscriptFile.read->s
 		line=s.trim
-		if (line.startsWith("And ")) line=keyword + " " + line.after(" ")
-		assert(line.startsWith("When ") || line.startsWith("Then ") || line.startsWith("Given "))
-		keyword=line.before(" ")
-		out(line)
-	| _.print
+		if (line.startsWith("Scenario")) {
+			out("")
+			out(line)
+			out("-".times(line.length))
+		} else {
+			if (line.startsWith("And ")) line=keyword + " " + line.after(" ")
+			if (line.startsWith("When ") || line.startsWith("Then ") || line.startsWith("Given ")) {
+				keyword=line.before(" ")
+				indent=""
+				if (line.startsWith("Then")) indent="    "
+				out(indent+line)
+			}
+		}
+		| _.print
 /Extract
