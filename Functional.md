@@ -1,6 +1,6 @@
 # Introduction
 
-*2026-12-13 RFO*s
+*2026-12-13 RFO*
 
 ## "FP-like"
 
@@ -142,13 +142,22 @@ Defining and calling a DO-function, invokes "DO-mode", which also travels along 
 
 The goal is to get up and running quickly, and get hands-on experience with how taint, PURE and DO really works. 
 
-TODO:
+### TODO
 
 - Modify CFT, introduce a flag for  "fp-taint" on all system functions
 - Add support for PURE and DO functions
 - Create runtime check preventing PURE code from calling tainted functions
 
+### Dir and File
+
 Note that Dir and File objects are pure, with probably just a single member function .name being pure. 
+
+Since Dir.sub() acts differently when a directory exists, versus not, it is tainted. In order for 
+pure code to work with paths, it must do so using strings. It may in turn wrap the string as
+a File or Dir object, for readability and type checks, as well as for calling DO functions,
+which enjoy the full capabilities of these objects.
+
+### Date and Duration
 
 Also note that a Date instance may be pure, offering functions for analyzing and formatting, as well
 as creating new dates using the Duration inner object. But creating a Date object is tainted, as it
@@ -156,4 +165,21 @@ by default creates one with current date and time, which is impure.
 
 We may want to move Duration out from Date, and make a second Date() function (ObjGlobal) that creates
 a static date, like 1900-01-01 etc.
+
+### Classes
+
+Classes are functions that return a dictionary with a name, which acts as the type, inner state and
+lambdas turned closures. A class is a "standard-mode" data object, so neither pure nor tainted. 
+
+Also note that lambdas can not be cloned in CFT, making class instance objects forbidden as DO parameters, 
+but not as DO return values. This is because DO function parameters are copied, to prevent unexpected mods
+in the pure environment.
+
+### Exceptions
+
+The global error() function is fully supported.
+
+### Expressions
+
+SpawnProcess is forbidden.
 
