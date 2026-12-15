@@ -24,6 +24,7 @@ import rf.configtool.main.Ctx;
 import rf.configtool.main.PropsFile;
 import rf.configtool.main.runtime.ColList;
 import rf.configtool.main.runtime.Function;
+import rf.configtool.main.runtime.FunctionTainted;
 import rf.configtool.main.runtime.Obj;
 import rf.configtool.main.runtime.Value;
 import rf.configtool.main.runtime.ValueList;
@@ -85,7 +86,7 @@ public class ObjStd extends Obj {
         return this;
     }
     
-    class FunctionPlot extends Function {
+    class FunctionPlot extends FunctionTainted {
         public String getName() {
             return "Plot";
         }
@@ -131,7 +132,7 @@ public class ObjStd extends Obj {
 
 
 
-    class FunctionCodeDirs extends Function {
+    class FunctionCodeDirs extends FunctionTainted {
         public String getName() {
             return "codeDirs";
         }
@@ -151,7 +152,7 @@ public class ObjStd extends Obj {
     }
     
 
-    class FunctionFiles extends Function {
+    class FunctionFiles extends FunctionTainted {
         public String getName() {
             return "Files";
         }
@@ -180,7 +181,7 @@ public class ObjStd extends Obj {
         }
     } 
     
-    class FunctionDb extends Function {
+    class FunctionDb extends FunctionTainted {
         public String getName() {
             return "Db";
         }
@@ -209,7 +210,7 @@ public class ObjStd extends Obj {
   
    
     
-    class FunctionJava extends Function {
+    class FunctionJava extends FunctionTainted {
         public String getName() {
             return "Java";
         }
@@ -223,7 +224,7 @@ public class ObjStd extends Obj {
     } 
     
    
-    class FunctionWeb extends Function {
+    class FunctionWeb extends FunctionTainted {
         public String getName() {
             return "Web";
         }
@@ -236,7 +237,7 @@ public class ObjStd extends Obj {
         }
     } 
 
-    class FunctionWebClient extends Function {
+    class FunctionWebClient extends FunctionTainted {
         public String getName() {
             return "WebClient";
         }
@@ -330,7 +331,7 @@ public class ObjStd extends Obj {
         }
     }
 
-    class FunctionBrain extends Function {
+    class FunctionBrain extends FunctionTainted {
         public String getName() {
             return "Brain";
         }

@@ -27,6 +27,7 @@ import java.util.List;
 import rf.configtool.lexer.SourceLocation;
 import rf.configtool.main.runtime.ColList;
 import rf.configtool.main.runtime.Function;
+import rf.configtool.main.runtime.FunctionTainted;
 import rf.configtool.main.runtime.Obj;
 import rf.configtool.main.runtime.Value;
 import rf.configtool.main.runtime.ValueBinary;
@@ -369,7 +370,7 @@ public class ObjGlobal extends Obj {
         }
     }
     
-    class FunctionRawFile extends Function {
+    class FunctionRawFile extends FunctionTainted {
         public String getName() {
             return "RawFile";
         }
@@ -404,7 +405,7 @@ public class ObjGlobal extends Obj {
     }
     
     
-    class FunctionObjInput extends Function {
+    class FunctionObjInput extends FunctionTainted {
         public String getName() {
             return "Input";
         }
@@ -594,7 +595,7 @@ public class ObjGlobal extends Obj {
     }
     
 
-     class FunctionReadLines extends Function {
+     class FunctionReadLines extends FunctionTainted {
         public String getName() {
             return "readLines";
         }
@@ -623,7 +624,7 @@ public class ObjGlobal extends Obj {
     }
     
 
-    class FunctionReadLine extends Function {
+    class FunctionReadLine extends FunctionTainted {
         public String getName() {
             return "readLine";
         }
@@ -651,7 +652,7 @@ public class ObjGlobal extends Obj {
     }
     
 
-    class FunctionTerm extends Function {
+    class FunctionTerm extends FunctionTainted {
         public String getName() {
             return "Term";
         }
@@ -867,7 +868,7 @@ public class ObjGlobal extends Obj {
 
 
 
-    class Function_Stmt extends Function {
+    class Function_Stmt extends FunctionTainted {
         public String getName() {
             return "_Stmt";
         }
@@ -921,7 +922,7 @@ public class ObjGlobal extends Obj {
         }        
     } 
     
-    class Function_Expr extends Function {
+    class Function_Expr extends FunctionTainted {
         public String getName() {
             return "_Expr";
         }
@@ -1021,7 +1022,7 @@ public class ObjGlobal extends Obj {
     } 
     
     
-    class Function_Shell extends Function {
+    class Function_Shell extends FunctionTainted {
         public String getName() {
             return "_Shell";
         }

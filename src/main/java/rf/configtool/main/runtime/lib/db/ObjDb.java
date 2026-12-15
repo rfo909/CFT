@@ -24,6 +24,7 @@ import java.util.UUID;
 import rf.configtool.main.Ctx;
 import rf.configtool.main.runtime.ColList;
 import rf.configtool.main.runtime.Function;
+import rf.configtool.main.runtime.FunctionTainted;
 import rf.configtool.main.runtime.Obj;
 import rf.configtool.main.runtime.Value;
 import rf.configtool.main.runtime.ValueBoolean;
@@ -62,7 +63,7 @@ public class ObjDb extends Obj {
         return ColList.list().regular("Db");
     }
    
-    class FunctionDb2 extends Function {
+    class FunctionDb2 extends FunctionTainted {
         public String getName() {
             return "Db2";
         }
@@ -90,7 +91,7 @@ public class ObjDb extends Obj {
     } 
  
     
-    class FunctionObtainLock extends Function {
+    class FunctionObtainLock extends FunctionTainted {
         public String getName() {
             return "obtainLock";
         }
@@ -110,7 +111,7 @@ public class ObjDb extends Obj {
     }
 
 
-    class FunctionReleaseLock extends Function {
+    class FunctionReleaseLock extends FunctionTainted {
         public String getName() {
             return "releaseLock";
         }

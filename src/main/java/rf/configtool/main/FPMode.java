@@ -2,7 +2,7 @@ package rf.configtool.main;
 
 /**
  * Every Ctx has an "functional" mode, which is inherited down the call chain
- * (ctx.sub()).
+ * (ctx.sub()). See Functional.md file.
  */
 public class FPMode {
     private static final int MODE_STANDARD = 0;

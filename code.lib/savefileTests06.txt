@@ -102,6 +102,190 @@
 /PURE Test12_PURE_can_not_do_eval
 
 
+# Sys.eval is valid for DO code
+# --
+	tryCatch(Sys.eval("2+3")).ok
+/DO Test13_DO_can_do_eval
+
+
+# CFT traditional function can do eval
+# --
+	tryCatch(Sys.eval("2+3")).ok
+/DO Test14_CFT_traditional_can_do_eval
+
+
+# Class example
+# --
+	self.doTainted=Lambda{
+		Sys.eval("2+3")
+	}
+/class MyClass
+
+# CFT code executes class function as before
+# --
+	MyClass.doTainted==5
+/Test15_CFT_class_tainted_op_ok
+
+# PURE code executes class function doing tainted op, forbidden
+# --
+	tryCatch(MyClass.doTainted).ok==false
+/PURE Test16_PURE_calling_class_tainted_op
+
+# Helper test 17
+# --
+	List(1,2,3)->x
+		List(2,5)->y
+			out(Sys.eval("2+2"))
+//t17
+
+
+# PURE code with nested loop blocks, tainted function forbidden
+# --
+	tryCatch(t17).ok==false
+/PURE Test17_PURE_code_with_nested_loop_blocks
+
+
+# Helper test 18
+# --
+	List(1,2,3)->x 
+		sum = Inner{
+			Sys.eval("2+3")
+		}
+		out(sum)
+//t18
+
+# PURE code with inner block, tainted function forbidden
+# --
+	tryCatch(t18).ok==false
+/PURE Test18_PURE_code_with_inner_block
+
+
+# Helper test 19
+# --
+	x=Lambda{Sys.eval("5+5")}
+	x.call
+//t19	
+
+# PURE code with lambda
+# --
+	tryCatch(t19).ok==false
+/PURE Test19_PURE_code_with_lambda
+	
+	
+# Helper test 20
+# --
+	P(1,Sys.eval("2+2")) => x
+	x+4
+//t20
+
+	
+# PURE code calls function with P() default
+# --
+	tryCatch(t20).ok==false
+/PURE Test20_PURE_code_with_P_default_expr
+
+
+# Helper test 21
+# --
+	str='Number <<Sys.eval("21")>>'.mergeExpr
+/t21
+
+# PURE code calls String.mergeExpr
+# --
+	tryCatch(t21).ok==false
+/PURE Test21_PURE_code_with_String_mergeExpr
+
+
+# Helper test 22
+# --
+	List(1,2)->x
+		out(Sys.eval("33"))
+//t22
+
+# PURE code calls loop out
+# --
+	tryCatch(t22).ok==false
+/PURE Test22_PURE_code_with_loop_out
+
+
+# Helper test 23
+# --
+	List(1,2)->x report("Line", x, Sys.eval("23"))
+//t23
+
+# PURE code calls loop report
+# --
+	tryCatch(t23).ok==false
+/PURE Test23_PURE_code_with_loop_report
+
+
+# Helper test 24
+# --
+	List(1,2)->x
+		assert(x==Sys.eval("2"))
+		out(x)
+//t24
+
+# PURE code calls loop assert
+# --
+	tryCatch(t24).ok==false
+/PURE Test24_PURE_code_with_loop_assert
+
+
+
+#
+## Verify that when we call function in another script,
+## its FP information is checked and used 
+#
+
+Tests06_helper:doFunction 
+//t25
+
+# CFT call DO function in other script, which in turn calls PURE - should fail
+# --
+	tryCatch(t25).ok==false
+/Test25_Cross_script_test1
+ 
+
+Tests06_helper:doFunction
+//t26
+
+# Call DO func in other script, which in turn calls PURE, should fail
+# --
+	tryCatch(t26).ok==false
+/Test26_Cross_script_test2
+
+
+Tests06_helper:do1
+//t27
+
+# Local DO function calls DO function in other script, should fail
+# --
+	tryCatch(t27).ok==false
+/DO Test27_DO_calls_DO_other_script
+
+
+Tests06_helper:pure1
+//t28
+
+# Local DO function calls PURE function in other script, should fail
+# --
+	tryCatch(t28).ok==false
+/DO Test28_DO_calls_PURE_other_script
+
+
+# --------
+
+
+List(Sys.eval("3"))
+//t29
+
+# PURE code List values
+# --
+	tryCatch(t29).ok==false
+/PURE Test29_PURE_code_list_values
+
+# ----------------
 
 # Run all TestX
 # --

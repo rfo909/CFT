@@ -28,6 +28,7 @@ import rf.configtool.lexer.SourceLocation;
 import rf.configtool.main.*;
 import rf.configtool.main.runtime.ColList;
 import rf.configtool.main.runtime.Function;
+import rf.configtool.main.runtime.FunctionTainted;
 import rf.configtool.main.runtime.Obj;
 import rf.configtool.main.runtime.Value;
 import rf.configtool.main.runtime.ValueBinary;
@@ -37,39 +38,6 @@ import rf.configtool.main.runtime.ValueList;
 import rf.configtool.main.runtime.ValueNull;
 import rf.configtool.main.runtime.ValueObj;
 import rf.configtool.main.runtime.ValueString;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionCPUCores;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionClone;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionCurrFunction;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionEnvironment;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionEval;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionFileSeparator;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionFunctions;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionGetCallHistory;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionGetExprCount;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionGetType;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionHomeDir;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionIsWindows;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionJobs;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionLastResult;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionLastResultList;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionLint;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionLog;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionNewline;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionOutCount;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionReadPassword;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionRest;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionRow;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionSavefile;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionScriptId;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionScriptName;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionSecureSessionID;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionSessionUUID;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionSleep;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionStdin;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionSyn;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionUchar;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionUptime;
-import rf.configtool.main.runtime.lib.ObjSys.FunctionVersion;
 
 public class ObjSys extends Obj {
 
@@ -193,7 +161,7 @@ public class ObjSys extends Obj {
         }
     }
 
-    class FunctionCodeDirs extends Function {
+    class FunctionCodeDirs extends FunctionTainted {
         public String getName() {
             return "codeDirs";
         }
@@ -233,7 +201,7 @@ public class ObjSys extends Obj {
         }
     }
 
-    class FunctionLastResult extends Function {
+    class FunctionLastResult extends FunctionTainted {
         public String getName() {
             return "lastResult";
         }
@@ -259,7 +227,7 @@ public class ObjSys extends Obj {
         }
     }
     
-    class FunctionLastResultList extends Function {
+    class FunctionLastResultList extends FunctionTainted {
         public String getName() {
             return "lastResultList";
         }
@@ -307,7 +275,7 @@ public class ObjSys extends Obj {
         }
     }
 
-    class FunctionStdin extends Function {
+    class FunctionStdin extends FunctionTainted {
         public String getName() {
             return "stdin";
         }
@@ -339,7 +307,7 @@ public class ObjSys extends Obj {
         }
     }
 
-    class FunctionIsWindows extends Function {
+    class FunctionIsWindows extends FunctionTainted {
         public String getName() {
             return "isWindows";
         }
@@ -355,7 +323,7 @@ public class ObjSys extends Obj {
         }
     }
 
-    class FunctionSavefile extends Function {
+    class FunctionSavefile extends FunctionTainted {
         public String getName() {
             return "savefile";
         }
@@ -374,7 +342,7 @@ public class ObjSys extends Obj {
     } 
 
 
-    class FunctionScriptName extends Function {
+    class FunctionScriptName extends FunctionTainted {
         public String getName() {
             return "scriptName";
         }
@@ -393,7 +361,7 @@ public class ObjSys extends Obj {
     }
     
     
-    class FunctionUptime extends Function {
+    class FunctionUptime extends FunctionTainted {
         public String getName() {
             return "uptime";
         }
@@ -413,7 +381,7 @@ public class ObjSys extends Obj {
     
 
 
-    class FunctionHomeDir extends Function {
+    class FunctionHomeDir extends FunctionTainted {
         public String getName() {
             return "homeDir";
         }
@@ -466,7 +434,7 @@ public class ObjSys extends Obj {
         public String getShortDesc() {
             return "sessionUUID() - return per CFT-session UUID - for storing session values in Db etc";
         }
-        
+
         public Value callFunction(Ctx ctx, List<Value> params) throws Exception {
             if (params.size() != 0) throw new Exception("Expected no parameters");
             return new ValueString(ctx.getObjGlobal().getRoot().getSessionUUID());
@@ -474,7 +442,7 @@ public class ObjSys extends Obj {
     }
     
     
-    class FunctionReadPassword extends Function {
+    class FunctionReadPassword extends FunctionTainted {
         public String getName() {
             return "readPassword";
         }
@@ -482,7 +450,7 @@ public class ObjSys extends Obj {
         public String getShortDesc() {
             return "readPassword(prompt?) - returns password or error if stdio != StdioReal";
         }
-        
+
         public Value callFunction(Ctx ctx, List<Value> params) throws Exception {
             String prompt="";
             if (params.size() == 1) {
@@ -510,7 +478,7 @@ public class ObjSys extends Obj {
         public String getShortDesc() {
             return "secureSessionId() - return secure session id as secure Binary object";
         }
-        
+
         public Value callFunction(Ctx ctx, List<Value> params) throws Exception {
             if (params.size() != 0) throw new Exception("Expected no parameters");
             return new ValueBinary(ctx.getObjGlobal().getRoot().getSecureSessionID(), true);
@@ -535,7 +503,7 @@ public class ObjSys extends Obj {
 
     }           
     
-    class FunctionFileSeparator extends Function {
+    class FunctionFileSeparator extends FunctionTainted {
         public String getName() {
             return "fileSeparator";
         }
@@ -553,7 +521,7 @@ public class ObjSys extends Obj {
 
     }           
     
-    class FunctionEnvironment extends Function {
+    class FunctionEnvironment extends FunctionTainted {
         public String getName() {
             return "environment";
         }
@@ -579,7 +547,7 @@ public class ObjSys extends Obj {
     }           
     
     
-    class FunctionLint extends Function {
+    class FunctionLint extends FunctionTainted {
         public String getName() {
             return "lint";
         }
@@ -607,7 +575,7 @@ public class ObjSys extends Obj {
         }
     }
 
-    class FunctionScriptId extends Function {
+    class FunctionScriptId extends FunctionTainted {
         public String getName() {
             return "scriptId";
         }
@@ -638,7 +606,7 @@ public class ObjSys extends Obj {
     } 
 
     
-    class FunctionCPUCores extends Function {
+    class FunctionCPUCores extends FunctionTainted {
         public String getName() {
             return "cpuCores";
         }
@@ -656,7 +624,7 @@ public class ObjSys extends Obj {
 
     }         
 
-    class FunctionJobs extends Function {
+    class FunctionJobs extends FunctionTainted {
         public String getName() {
             return "Jobs";
         }
@@ -694,7 +662,7 @@ public class ObjSys extends Obj {
     }
 
     
-    class FunctionGetCallHistory extends Function {
+    class FunctionGetCallHistory extends FunctionTainted {
         public String getName() {
             return "getCallHistory";
         }
@@ -709,7 +677,7 @@ public class ObjSys extends Obj {
         }
     }
 
-    class FunctionRest extends Function {
+    class FunctionRest extends FunctionTainted {
         public String getName() {
             return "Rest";
         }
@@ -724,7 +692,7 @@ public class ObjSys extends Obj {
         }
     }
 
-    class FunctionNewline extends Function {
+    class FunctionNewline extends Function {  // leaving it untainted for now
         public String getName() {
             return "newline";
         }
@@ -764,7 +732,7 @@ public class ObjSys extends Obj {
         }
     }
     
-    class FunctionSyn extends Function {
+    class FunctionSyn extends FunctionTainted {
         public String getName() {
             return "syn";
         }
@@ -779,16 +747,12 @@ public class ObjSys extends Obj {
         }
     }
 
-    class FunctionEval extends Function {
+    class FunctionEval extends FunctionTainted {
         public String getName() {
             return "eval";
         }
         public String getShortDesc() {
             return "eval(str) - execute program line and return result";
-        }
-        @Override
-        public boolean isFPTainted() {
-            return true;
         }
         @Override
         public Value callFunction (Ctx ctx, List<Value> params) throws Exception {
@@ -850,7 +814,7 @@ public class ObjSys extends Obj {
         }
     }
 
-    class FunctionCurrentTimeMillis extends Function {
+    class FunctionCurrentTimeMillis extends FunctionTainted {
         public String getName() {
             return "currentTimeMillis";
         }

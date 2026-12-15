@@ -21,6 +21,7 @@ import java.util.List;
 
 import rf.configtool.main.runtime.ColList;
 import rf.configtool.main.runtime.Function;
+import rf.configtool.main.runtime.FunctionTainted;
 import rf.configtool.main.runtime.Obj;
 import rf.configtool.main.runtime.Value;
 import rf.configtool.main.runtime.ValueBoolean;
@@ -85,7 +86,7 @@ public class ObjTerm extends Obj {
     }
     
 
-    class FunctionW extends Function {
+    class FunctionW extends FunctionTainted {
         public String getName() {
             return "w";
         }
@@ -104,7 +105,7 @@ public class ObjTerm extends Obj {
         }
     }
 
-    class FunctionH extends Function {
+    class FunctionH extends FunctionTainted {
         public String getName() {
             return "h";
         }
@@ -123,7 +124,7 @@ public class ObjTerm extends Obj {
         }
     }
 
-    class FunctionWrap extends Function {
+    class FunctionWrap extends FunctionTainted {
         public String getName() {
             return "wrap";
         }
@@ -137,7 +138,7 @@ public class ObjTerm extends Obj {
         }
     }
 
-    class FunctionShow extends Function {
+    class FunctionShow extends FunctionTainted {
         public String getName() {
             return "show";
         }
@@ -158,7 +159,7 @@ public class ObjTerm extends Obj {
         }
     }
 
-    class FunctionIsTerminal extends Function {
+    class FunctionIsTerminal extends FunctionTainted {
         public String getName() {
             return "isTerminal";
         }

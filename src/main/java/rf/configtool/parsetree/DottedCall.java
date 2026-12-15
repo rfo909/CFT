@@ -21,10 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import rf.configtool.lexer.TokenStream;
-import rf.configtool.main.CFTCallStackFrame;
-import rf.configtool.main.Ctx;
-import rf.configtool.main.CustomException;
-import rf.configtool.main.SourceException;
+import rf.configtool.main.*;
 import rf.configtool.main.runtime.Function;
 import rf.configtool.main.runtime.Obj;
 import rf.configtool.main.runtime.Value;
@@ -117,6 +114,14 @@ public class DottedCall extends LexicalElement {
 
                 String msg=getSourceLocation() + " " + obj.getDescription() + " no function '" + ident + "'";
                 throw new Exception(msg);
+            }
+
+
+            FPMode fpMode=ctx.getFPMode();
+            if (fpMode.isPureMode()) {
+                if (f.isFPTainted()) {
+                    throw new SourceException(getSourceLocation(), "Pure mode: function is tainted: " + f.getName());
+                }
             }
 
 

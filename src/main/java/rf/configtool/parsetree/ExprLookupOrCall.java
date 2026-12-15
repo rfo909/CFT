@@ -115,7 +115,7 @@ public class ExprLookupOrCall extends ExprCommon {
         FPMode fpMode=ctx.getFPMode();
         if (fpMode.isPureMode()) {
             if (f.isFPTainted()) {
-                throw new SourceException(getSourceLocation(), "Pure mode: function is tainted " + f.getName());
+                throw new SourceException(getSourceLocation(), "Pure mode: function is tainted: " + f.getName());
             }
         }
         try {

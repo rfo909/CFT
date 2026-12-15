@@ -1,0 +1,31 @@
+# This file contains helper functions
+# to verify calls in other scripts, with
+# regards to the FPMode. See Tests06 for
+# details
+
+
+# Pure function does nothing
+# --
+/PURE pure1
+
+
+# DO function does nothing
+# --
+/DO do1
+
+
+# DO function calls pure1
+# --
+	pure1
+	# should fail
+/DO doFunction
+
+
+# PURE function calling doFunction above
+# --
+	doFunction
+	# should fail
+/PURE pureFunction
+
+
+

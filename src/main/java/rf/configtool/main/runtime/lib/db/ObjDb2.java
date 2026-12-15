@@ -23,6 +23,7 @@ import java.util.List;
 import rf.configtool.main.Ctx;
 import rf.configtool.main.runtime.ColList;
 import rf.configtool.main.runtime.Function;
+import rf.configtool.main.runtime.FunctionTainted;
 import rf.configtool.main.runtime.Obj;
 import rf.configtool.main.runtime.Value;
 import rf.configtool.main.runtime.ValueList;
@@ -64,7 +65,7 @@ public class ObjDb2 extends Obj {
         return ColList.list().regular("Db2");
     }
     
-    class FunctionSet extends Function {
+    class FunctionSet extends FunctionTainted {
         public String getName() {
             return "set";
         }
@@ -82,7 +83,7 @@ public class ObjDb2 extends Obj {
         }
     }
 
-    class FunctionGet extends Function {
+    class FunctionGet extends FunctionTainted {
         public String getName() {
             return "get";
         }
@@ -102,7 +103,7 @@ public class ObjDb2 extends Obj {
         }
     }
 
-    class FunctionKeys extends Function {
+    class FunctionKeys extends FunctionTainted {
         public String getName() {
             return "keys";
         }
@@ -121,7 +122,7 @@ public class ObjDb2 extends Obj {
         }
     }
 
-    class FunctionCollections extends Function {
+    class FunctionCollections extends FunctionTainted {
         public String getName() {
             return "collections";
         }
@@ -139,7 +140,7 @@ public class ObjDb2 extends Obj {
         }
     }
     
-    class FunctionDeleteCollection extends Function {
+    class FunctionDeleteCollection extends FunctionTainted {
         public String getName() {
             return "deleteCollection";
         }

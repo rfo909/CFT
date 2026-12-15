@@ -23,6 +23,7 @@ import java.util.List;
 import rf.configtool.main.Ctx;
 import rf.configtool.main.runtime.ColList;
 import rf.configtool.main.runtime.Function;
+import rf.configtool.main.runtime.FunctionTainted;
 import rf.configtool.main.runtime.Obj;
 import rf.configtool.main.runtime.Value;
 import rf.configtool.main.runtime.ValueBinary;
@@ -140,7 +141,7 @@ public class ObjUtil extends Obj {
     } 
        
    
-    class FunctionCIFS extends Function {
+    class FunctionCIFS extends FunctionTainted {
         public String getName() {
             return "CIFS";
         }
