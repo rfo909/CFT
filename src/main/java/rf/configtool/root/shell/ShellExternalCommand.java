@@ -125,7 +125,7 @@ public class ShellExternalCommand extends ShellCommand {
         List<Value> params=new ArrayList<Value>();
         params.add(new ValueList(valueList));
         CFTCallStackFrame caller=new CFTCallStackFrame("<runExtCommand>");
-        return ctx.getObjGlobal().getRuntime().processFunction(ctx.getStdio(), caller, codeLines, new FunctionState(null,params));
+        return ctx.getObjGlobal().getRuntime().processFunction(ctx.getStdio(), caller, codeLines, new FunctionState(null,params), ctx.getFPMode());
         
     }            
 

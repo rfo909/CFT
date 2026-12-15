@@ -58,14 +58,16 @@ public class Ctx {
     
     private List<CtxCloseHook> ctxCloseHooks=new ArrayList<CtxCloseHook>();
     
+    private FPMode fpMode;
 
-    public Ctx(Stdio stdio, ObjGlobal objGlobal, FunctionState functionState) {
-        this(null, new OutData(), stdio, objGlobal, functionState);
+    public Ctx(Stdio stdio, ObjGlobal objGlobal, FunctionState functionState, FPMode fpMode) {
+        this(null, new OutData(), stdio, objGlobal, functionState, fpMode);
     }
     
-    private Ctx (Ctx parent, OutData outData,  Stdio stdio, ObjGlobal objGlobal, FunctionState functionState) {
+    private Ctx (Ctx parent, OutData outData,  Stdio stdio, ObjGlobal objGlobal, FunctionState functionState, FPMode fpMode) {
         if (functionState==null) functionState=new FunctionState(null,null);
-        
+        this.fpMode=fpMode;
+
         this.parent=parent;
         this.outData=outData;
         this.stdio=stdio;
@@ -73,17 +75,18 @@ public class Ctx {
         this.functionState=functionState;
         
     }
-    
+
     public Stdio getStdio() {
         return stdio;
     }
+    public FPMode getFPMode() { return fpMode; }
 
     public Ctx sub() {
-        return new Ctx(this,outData,stdio,objGlobal,functionState);
+        return new Ctx(this,outData,stdio,objGlobal,functionState,fpMode);
     }
               
     public Ctx subNewData(boolean isInnerBlock) {
-        Ctx ctx = new Ctx(this,new OutData(),stdio,objGlobal,functionState);
+        Ctx ctx = new Ctx(this,new OutData(),stdio,objGlobal,functionState,fpMode);
         ctx.isInnerBlock=isInnerBlock;
         return ctx;
     }

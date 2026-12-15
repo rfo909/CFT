@@ -26,12 +26,7 @@ import java.util.List;
 import rf.configtool.lexer.Lexer;
 import rf.configtool.lexer.SourceLocation;
 import rf.configtool.lexer.TokenStream;
-import rf.configtool.main.CFTCallStackFrame;
-import rf.configtool.main.Ctx;
-import rf.configtool.main.FunctionBody;
-import rf.configtool.main.FunctionState;
-import rf.configtool.main.PropsFile;
-import rf.configtool.main.ScriptSourceLine;
+import rf.configtool.main.*;
 import rf.configtool.main.runtime.Value;
 import rf.configtool.main.runtime.ValueBlock;
 import rf.configtool.main.runtime.ValueList;
@@ -63,7 +58,7 @@ public abstract class ShellCommand {
         
         CFTCallStackFrame caller=new CFTCallStackFrame("Lambda for '" + contextName + "'");
 
-        Value ret = ctx.getObjGlobal().getRuntime().processFunction(ctx.getStdio(), caller, codeLines, new FunctionState(null,null));
+        Value ret = ctx.getObjGlobal().getRuntime().processFunction(ctx.getStdio(), caller, codeLines, new FunctionState(null,null), ctx.getFPMode());
         if (!(ret instanceof ValueBlock)) throw new Exception("Not a lambda: " + lambda + " ---> " + ret.synthesize());
         
         ValueBlock macroObj=(ValueBlock) ret;

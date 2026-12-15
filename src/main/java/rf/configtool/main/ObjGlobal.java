@@ -301,7 +301,7 @@ public class ObjGlobal extends Obj {
         if (onLoad != null) {
             try {
                 CFTCallStackFrame caller=new CFTCallStackFrame("Script " + scriptName+":onLoad");
-                this.runtime.processFunction(stdio, caller, onLoad, new FunctionState("onLoad"));
+                this.runtime.processFunction(stdio, caller, onLoad, new FunctionState("onLoad"), new FPMode());
             } catch (Exception ex) {
                 stdio.println("onLoad function failed with exception");
             }
@@ -344,6 +344,7 @@ public class ObjGlobal extends Obj {
         }
         public Value callFunction (Ctx ctx, List<Value> params) throws Exception {
             if (params.size()==0) {
+                if (ctx.getFPMode().isPureMode()) throw new Exception("Can not call Dir() without parameter in PURE mode");
                 return new ValueObj(new ObjDir(getCurrDir(), Protection.NoProtection));
             } else if (params.size()==1) {
                 String s=getString("str", params, 0);
@@ -506,6 +507,10 @@ public class ObjGlobal extends Obj {
         }
         public Value callFunction (Ctx ctx, List<Value> params) throws Exception {
             if (params.size() == 0) {
+                if (ctx.getFPMode().isPureMode()) {
+                    long val=1797352766286L;
+                    return new ValueObj(new ObjDate(val));
+                }
                 return new ValueObj(new ObjDate());
             } else if (params.size()==1) {
                 long val=getInt("int", params, 0);

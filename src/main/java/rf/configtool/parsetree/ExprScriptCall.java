@@ -68,7 +68,7 @@ public class ExprScriptCall extends ExprCommon {
         //return objGlobal.getRoot().invokeScriptFunction(script, func, args);
         ScriptState x=objGlobal.getRoot().getScriptState(script, false);
         CFTCallStackFrame caller=new CFTCallStackFrame(getSourceLocation(), "Calling " + script + ":" + func);
-        Value retVal=x.invokeFunction (stdio, caller, func, args);
+        Value retVal=x.invokeFunction (stdio, caller, func, args, ctx.getFPMode());
         return retVal;
     }
 }

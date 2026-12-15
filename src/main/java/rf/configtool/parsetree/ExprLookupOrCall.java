@@ -21,15 +21,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import rf.configtool.lexer.TokenStream;
-import rf.configtool.main.CFTCallStackFrame;
-import rf.configtool.main.FunctionBody;
-import rf.configtool.main.Ctx;
-import rf.configtool.main.CustomException;
-import rf.configtool.main.FunctionState;
-import rf.configtool.main.ObjGlobal;
-import rf.configtool.main.ParseException;
+import rf.configtool.main.*;
 import rf.configtool.main.Runtime;
-import rf.configtool.main.SourceException;
 import rf.configtool.main.runtime.*;
 
 /**
@@ -75,16 +68,56 @@ public class ExprLookupOrCall extends ExprCommon {
         ObjGlobal objGlobal=ctx.getObjGlobal();
         FunctionBody codeLines=objGlobal.getCurrScriptCode().getFunctionBody(ident);
         if (codeLines!= null) {
+
+            // identify FP current mode, and any FP restrictions for the function we are about to call
+
+            FPMode currentFPMode=ctx.getFPMode();
+
+            FPDetails functionFPDetails = codeLines.getFPDetails();  // null if not defined
+
+            // Must also decide the FPMode to run the function under
+
+            FPMode targetFPMode = currentFPMode;
+
+            if (functionFPDetails != null) {
+                if (functionFPDetails.isDoFunction()) targetFPMode=new FPMode(false);
+                else if (functionFPDetails.isPureFunction()) targetFPMode=new FPMode(true);
+
+                //System.out.println("** Calling " + ident + " currentFPMode=" + currentFPMode + " functionFPDetails = " + functionFPDetails);
+            }
+
+            // Check for invalid transitions
+            if (currentFPMode.isPureMode() && targetFPMode.isDoMode()) {
+                // valid transtion, must copy parameters
+                //System.out.println("** fpMode PURE -> DO : " + getSourceLocation());
+                // make copy of params
+                List<Value> copiedValues=new ArrayList<Value>();
+                for (Value x : values) {
+                    copiedValues.add(x.createClone(ctx));
+                }
+                values=copiedValues;
+            } else if (currentFPMode.isDoMode() && targetFPMode.isPureMode()) {
+                throw new SourceException(getSourceLocation(),"in DO-mode: can not call PURE function");
+            } else if (currentFPMode.isDoMode() && targetFPMode.isDoMode()) {
+                throw new SourceException(getSourceLocation(),"in DO-mode: can not call DO-function");
+            }
+
             // execute code line
             Runtime rt=new Runtime(objGlobal);
             CFTCallStackFrame caller=new CFTCallStackFrame(getSourceLocation(), "Calling " + ident);
-            return rt.processFunction(ctx.getStdio(), caller, codeLines, new FunctionState(ident, values));
+            return rt.processFunction(ctx.getStdio(), caller, codeLines, new FunctionState(ident, values), targetFPMode);
         }
         
         throw new SourceException(getSourceLocation(), "unknown symbol '" + ident + "'");
     }
     
     private Value callFunction(Function f, Ctx ctx, List<Value> values) throws Exception {
+        FPMode fpMode=ctx.getFPMode();
+        if (fpMode.isPureMode()) {
+            if (f.isFPTainted()) {
+                throw new SourceException(getSourceLocation(), "Pure mode: function is tainted " + f.getName());
+            }
+        }
         try {
             return f.callFunction(ctx, values);
         } catch (Exception ex) {

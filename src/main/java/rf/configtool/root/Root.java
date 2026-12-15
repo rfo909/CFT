@@ -29,19 +29,7 @@ import rf.configtool.lexer.Lexer;
 import rf.configtool.lexer.SourceLocation;
 import rf.configtool.lexer.Token;
 import rf.configtool.lexer.TokenStream;
-import rf.configtool.main.CFTCallStackFrame;
-import rf.configtool.main.Ctx;
-import rf.configtool.main.ScriptSourceLine;
-import rf.configtool.main.FunctionBody;
-import rf.configtool.main.FunctionState;
-import rf.configtool.main.ObjGlobal;
-import rf.configtool.main.ObjTerm;
-import rf.configtool.main.PropsFile;
-import rf.configtool.main.ScriptCode;
-import rf.configtool.main.SourceException;
-import rf.configtool.main.Stdio;
-import rf.configtool.main.StdioReal;
-import rf.configtool.main.Version;
+import rf.configtool.main.*;
 import rf.configtool.main.runtime.Value;
 import rf.configtool.main.runtime.ValueList;
 import rf.configtool.main.runtime.ValueNull;
@@ -233,7 +221,7 @@ public class Root {
                     try {
                         CFTCallStackFrame caller=new CFTCallStackFrame("<interactive-input>");
 
-                        Value ret = objGlobal.getRuntime().processFunction(stdio, caller, promptCodeLines, new FunctionState(null,null));
+                        Value ret = objGlobal.getRuntime().processFunction(stdio, caller, promptCodeLines, new FunctionState(null,null), new FPMode());
                         promptLine=ret.getValAsString();
                     } catch (Exception ex) {
                         if (debugMode) {
@@ -302,7 +290,7 @@ public class Root {
                 FunctionBody codeLines = new FunctionBody(shortcutCode, loc);
 
                 CFTCallStackFrame caller=new CFTCallStackFrame("<interactive-input>");
-                Value ret = objGlobal.getRuntime().processFunction(stdio, caller, codeLines, new FunctionState(null,null));
+                Value ret = objGlobal.getRuntime().processFunction(stdio, caller, codeLines, new FunctionState(null,null), new FPMode());
                 postProcessResult(ret);
                 showSystemLog();
 
@@ -324,7 +312,7 @@ public class Root {
                 args.add(currDir);
                 args.add(command);
                 
-                objGlobal.getRuntime().processFunction(stdio, caller, codeLines, new FunctionState(null,args));
+                objGlobal.getRuntime().processFunction(stdio, caller, codeLines, new FunctionState(null,args), new FPMode());
                 return;
             }
             
@@ -345,7 +333,7 @@ public class Root {
                 args.add(currDir);
                 args.add(command);
                 
-                objGlobal.getRuntime().processFunction(stdio, caller, codeLines, new FunctionState(null,args));
+                objGlobal.getRuntime().processFunction(stdio, caller, codeLines, new FunctionState(null,args), new FPMode());
             } catch (Exception ex) {
                 stdio.addDebug("Failed calling historyAppendCommand (CFT.props)");
             }
@@ -503,7 +491,7 @@ public class Root {
                 
                 // try executing CFT command?
                 if (isCFTInput) try {
-                    Value result = objGlobal.getRuntime().processFunction(stdio, caller, new FunctionBody(line, loc), new FunctionState(null,null));
+                    Value result = objGlobal.getRuntime().processFunction(stdio, caller, new FunctionBody(line, loc), new FunctionState(null,null), new FPMode());
                     postProcessResult(result);
                     showSystemLog();
                 } catch (Exception ex) {
@@ -726,7 +714,7 @@ public class Root {
                 FunctionBody codeLines = new FunctionBody(command, loc);
 
                 CFTCallStackFrame caller=new CFTCallStackFrame("<interactive-input>");
-                Value ret = objGlobal.getRuntime().processFunction(stdio, caller, codeLines, new FunctionState(null,null));
+                Value ret = objGlobal.getRuntime().processFunction(stdio, caller, codeLines, new FunctionState(null,null), new FPMode());
                 postProcessResult(ret);
                 showSystemLog();
                 return;

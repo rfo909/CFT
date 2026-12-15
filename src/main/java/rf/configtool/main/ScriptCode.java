@@ -321,10 +321,18 @@ public class ScriptCode {
                 boolean isPrivate=false;
                 
                 ClassDetails cd=null;
+                FPDetails fpd=null;
                 
                 String functionName;
-                
-                if (trimmed.startsWith("/class") || trimmed.startsWith("//class")) { 
+
+                if (trimmed.startsWith("/PURE") || trimmed.startsWith("/DO")) {
+                    Lexer lexer=new Lexer();
+                    lexer.processLine(new ScriptSourceLine(loc, trimmed));
+                    TokenStream ts=lexer.getTokenStream();
+
+                    fpd=new FPDetails(ts);
+                    functionName = fpd.getName();
+                } else if (trimmed.startsWith("/class") || trimmed.startsWith("//class")) {
                     Lexer lexer=new Lexer();
                     lexer.processLine(new ScriptSourceLine(loc, trimmed));
                     TokenStream ts=lexer.getTokenStream();
@@ -348,7 +356,7 @@ public class ScriptCode {
                 if (namesInSequence.contains(functionName)) namesInSequence.remove(functionName);
                 namesInSequence.add(functionName);
                 
-                FunctionBody body=new FunctionBody(lines,isPrivate,cd);
+                FunctionBody body=new FunctionBody(lines,isPrivate,cd,fpd);
                 
                 namedFunctions.put(functionName, body);
                 

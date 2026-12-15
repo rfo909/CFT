@@ -22,11 +22,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.StringTokenizer;
 import rf.configtool.lexer.*;
-import rf.configtool.main.Ctx;
-import rf.configtool.main.FunctionState;
-import rf.configtool.main.ObjGlobal;
-import rf.configtool.main.ScriptSourceLine;
-import rf.configtool.main.Stdio;
+import rf.configtool.main.*;
 import rf.configtool.main.runtime.Value;
 
 /**
@@ -139,7 +135,7 @@ public class ShellCommandsManager {
     
     private Value executeShellCommand (Stdio stdio, ObjGlobal objGlobal, ShellCommand sc, Command cmd) throws Exception {
         FunctionState functionState=new FunctionState("<ShellCommand>"); // no function parameters
-        Ctx ctx=new Ctx(stdio, objGlobal, functionState);
+        Ctx ctx=new Ctx(stdio, objGlobal, functionState, new FPMode());
         return sc.execute(ctx, cmd);   
     }
     

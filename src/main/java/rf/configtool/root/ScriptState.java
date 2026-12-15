@@ -19,13 +19,9 @@ package rf.configtool.root;
 
 import java.util.List;
 
-import rf.configtool.main.CFTCallStackFrame;
-import rf.configtool.main.FunctionBody;
-import rf.configtool.main.FunctionState;
-import rf.configtool.main.ObjGlobal;
-import rf.configtool.main.Stdio;
-import rf.configtool.main.runtime.Value;
+import rf.configtool.main.*;
 import rf.configtool.main.Runtime;
+import rf.configtool.main.runtime.Value;
 
 public class ScriptState {
     private String scriptName;
@@ -57,14 +53,14 @@ public class ScriptState {
         return objGlobal;
     }
     
-    public Value invokeFunction (Stdio stdio, CFTCallStackFrame caller, String func, List<Value> params) throws Exception {
+    public Value invokeFunction (Stdio stdio, CFTCallStackFrame caller, String func, List<Value> params, FPMode fpMode) throws Exception {
 
       // Code lookup
       FunctionBody codeLines=objGlobal.getCurrScriptCode().getFunctionBody(func);
       if (codeLines != null) {
           // execute code line
           Runtime rt=new Runtime(objGlobal);
-          Value v = rt.processFunction(stdio, caller, codeLines, new FunctionState(func,params));
+          Value v = rt.processFunction(stdio, caller, codeLines, new FunctionState(func,params), fpMode);
           return v;
       }
       

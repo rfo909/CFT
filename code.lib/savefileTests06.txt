@@ -1,0 +1,134 @@
+# See Functional.md
+# -----------------
+
+# Pure function
+# --
+/PURE pureFunc
+
+# DO function
+# --
+/DO doFunc
+
+
+
+# Pure call DO: ok
+# --
+	tryCatch(
+		doFunc
+	).ok
+/PURE Test01_PURE_call_DO
+
+# DO call DO: fail
+# --
+	tryCatch(
+		doFunc
+	).ok==false
+/DO Test02_DO_call_DO_forbidden
+
+# DO call PURE: fail
+# --
+	tryCatch(
+		pureFunc
+	).ok==false
+/DO Test03_DO_CALL_PURE_forbidden
+
+
+
+# Ordinary func calling DO
+# --
+	doFunc
+/ordinaryCallingDO
+
+# Ordinary func calling PURE
+# --
+	pureFunc
+/ordinaryCallingPure
+
+
+# DO call DO via ordinary function: fail
+# --
+	tryCatch(
+		ordinaryCallingDO
+	).ok==false
+/DO Test04_DO_call_DO_indirectly_forbidden
+
+# DO call PURE via ordinary function: fail
+# --
+	tryCatch(
+		ordinaryCallingPure
+	).ok==false
+/DO Test05_DO_call_PURE_indirectly_forbidden
+
+
+# PURE calling PURE via ordinary function: ok
+# --
+	tryCatch(ordinaryCallingPure).ok
+/PURE Test06_PURE_calling_PURE_indirectly_ok
+
+
+# PURE calling PURE via ordinary function: ok
+# --
+	tryCatch(ordinaryCallingDO).ok
+/PURE Test07_PURE_calling_DO_indirectly_ok
+
+
+# PURE function can not create Dir object for "current dir"
+# --
+	tryCatch(Dir).ok==false
+/PURE Test08_PURE_create_Dir_without_args_forbidden
+
+
+# PURE function can create Dir object with string
+# --
+	tryCatch(Dir("x")).ok
+/PURE Test09_PURE_create_Dir_with_string_ok
+
+
+# DO function can create Dir for current dir
+# --
+	tryCatch(Dir).ok
+/DO Test10_DO_create_Dir_without_args_ok
+
+
+# PURE call to Date() returns static value
+# --
+	Date.get==1797352766286
+/PURE Test11_PURE_Date_static_value
+
+
+# Sys.eval is forbidden for pure code
+# --
+	tryCatch(Sys.eval("2+3")).ok==false
+/PURE Test12_PURE_can_not_do_eval
+
+
+
+# Run all TestX
+# --
+    count=0
+    allOk=true
+    Sys.functions.sort->f
+        assert(f.startsWith("Test"))
+        count=count+1
+        result=tryCatch(Sys.eval(f))
+        if (result.ok) {
+            if (result.result) {
+                println("ok  ", f)
+            } else {
+                println("FAIL", f)
+                allOk=false
+            }
+
+        } else {
+            println("Ex  ", f)
+            allOk=false
+        }
+        #if(showAll || result==false) report(f,result)
+    | #-> line
+    #    println(line)
+    #|
+    println("Ran " + count + " tests!")
+
+    allOk
+/RunAll
+

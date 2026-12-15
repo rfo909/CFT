@@ -37,11 +37,16 @@ public class Runtime {
         this.objGlobal=objGlobal;
     }
 
-    /**
-     * Returns value from executing program line. Note may return java null if no return
-     * value identified
-     */
+    /*
     public Value processFunction (Stdio stdio, CFTCallStackFrame caller, FunctionBody functionBody, FunctionState functionState) throws Exception {
+        return processFunction(stdio, caller, functionBody, functionState, new FPMode());
+    }
+*/
+        /**
+         * Returns value from executing program line. Note may return java null if no return
+         * value identified
+         */
+    public Value processFunction (Stdio stdio, CFTCallStackFrame caller, FunctionBody functionBody, FunctionState functionState, FPMode fpMode) throws Exception {
 
         stdio.pushCFTCallStackFrame(caller);
 
@@ -53,21 +58,21 @@ public class Runtime {
             String typeName=cd.getType();
             ObjDict self=new ObjDict(typeName);
             functionState.set("self", new ValueObj(self));
-            doProcessFunction(stdio, caller, functionBody, functionState);
+            doProcessFunction(stdio, caller, functionBody, functionState, fpMode);
             return new ValueObj(self);
         } else {
-            return doProcessFunction(stdio,caller, functionBody, functionState);
+            return doProcessFunction(stdio,caller, functionBody, functionState, fpMode);
         }
         
     }
      
-    private Value doProcessFunction(Stdio stdio, CFTCallStackFrame caller, FunctionBody functionBody, FunctionState functionState) throws Exception {
+    private Value doProcessFunction(Stdio stdio, CFTCallStackFrame caller, FunctionBody functionBody, FunctionState functionState, FPMode fpMode) throws Exception {
         List<CodeSpace> codeSpaces=functionBody.getCodeSpaces();
 
         Value retVal=null;
         
         for (CodeSpace codeSpace:codeSpaces) {
-            Ctx ctx=new Ctx(stdio, objGlobal, functionState);
+            Ctx ctx=new Ctx(stdio, objGlobal, functionState, fpMode);
             
             if (retVal != null) ctx.push(retVal);
             

@@ -119,7 +119,7 @@ public class ObjProcess extends Obj {
         
         dict=(ObjDict) ((ValueObj) dict.createClone(ctx)).getVal();
 
-        Ctx processCtx = new Ctx(stdioVirtual, ctx.getObjGlobal(), functionState);
+        Ctx processCtx = new Ctx(stdioVirtual, ctx.getObjGlobal(), functionState, ctx.getFPMode());
 
         Runner runner = new Runner(processCtx, expr, this);
         (new Thread(runner)).start();

@@ -124,7 +124,7 @@ public class ValueBlock extends Value {
  
         ctx.getStdio().pushCFTCallStackFrame(caller);
         
-        Ctx independentCtx=new Ctx(ctx.getStdio(), ctx.getObjGlobal(), fs);
+        Ctx independentCtx=new Ctx(ctx.getStdio(), ctx.getObjGlobal(), fs, ctx.getFPMode());
         
         Value retVal=null;
         

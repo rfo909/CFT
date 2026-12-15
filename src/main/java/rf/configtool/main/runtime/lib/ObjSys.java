@@ -18,20 +18,14 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>
 package rf.configtool.main.runtime.lib;
 
 import java.io.File;
+import java.lang.Runtime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import rf.configtool.lexer.SourceLocation;
-import rf.configtool.main.FunctionBody;
-import rf.configtool.main.FunctionState;
-import rf.configtool.main.CFTCallStackFrame;
-import rf.configtool.main.Ctx;
-import rf.configtool.main.PropsFile;
-import rf.configtool.main.Stdio;
-import rf.configtool.main.StdioReal;
-import rf.configtool.main.Version;
+import rf.configtool.main.*;
 import rf.configtool.main.runtime.ColList;
 import rf.configtool.main.runtime.Function;
 import rf.configtool.main.runtime.Obj;
@@ -793,12 +787,16 @@ public class ObjSys extends Obj {
             return "eval(str) - execute program line and return result";
         }
         @Override
+        public boolean isFPTainted() {
+            return true;
+        }
+        @Override
         public Value callFunction (Ctx ctx, List<Value> params) throws Exception {
             if (params.size() != 1) throw new Exception("Expected parameter str");
             String str=getString("str",params,0);
             SourceLocation loc=new SourceLocation("<eval>", 0, 0);
             CFTCallStackFrame caller=new CFTCallStackFrame("eval");
-            return ctx.getObjGlobal().getRuntime().processFunction(ctx.getStdio(), caller, new FunctionBody(str, loc),new FunctionState(null,null));
+            return ctx.getObjGlobal().getRuntime().processFunction(ctx.getStdio(), caller, new FunctionBody(str, loc),new FunctionState(null,null), ctx.getFPMode());
         }
     }
 

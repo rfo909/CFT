@@ -31,5 +31,9 @@ public abstract class Function {
     public abstract String getShortDesc();
     
     public abstract Value callFunction (Ctx ctx, List<Value> params) throws Exception;
+
+    public boolean isFPTainted() {
+        return false;
+    }
     
 }

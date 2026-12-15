@@ -59,6 +59,7 @@ public class FunctionBody {
     private List<ScriptSourceLine> sourceLines;
     private boolean isPrivate;
     private ClassDetails classDetails;
+    private FPDetails fpDetails;
     private String hashString;
 
     public FunctionBody(String singleLine, SourceLocation loc) {
@@ -70,13 +71,15 @@ public class FunctionBody {
         sourceLines.add(new ScriptSourceLine(loc, "")); // blank line between previous function and this one
         sourceLines.add(new ScriptSourceLine(loc, singleLine));
         this.classDetails=null; // can not define class functions interactively
+        this.fpDetails=null; // can not define FP functions interactively
         this.isPrivate=isPrivate;
     }
     
-    public FunctionBody(List<ScriptSourceLine> saveFormat, boolean isPrivate, ClassDetails classDetails) {
+    public FunctionBody(List<ScriptSourceLine> saveFormat, boolean isPrivate, ClassDetails classDetails, FPDetails fpDetails) {
         this.sourceLines = saveFormat;
         this.isPrivate = isPrivate;
         this.classDetails=classDetails; // may be null
+        this.fpDetails=fpDetails; // may be null
     }
 
     public SourceLocation getSourceLocation() {
@@ -92,6 +95,7 @@ public class FunctionBody {
     public void redefineFunctionInteractively (String singleLine, SourceLocation loc) {
         // SourceLocation loc=new SourceLocation("<>", 0, 0);
         this.classDetails=null;
+        this.fpDetails=null;
         this.isPrivate=false;
         
         // keep initial non-code lines, if present
@@ -119,10 +123,16 @@ public class FunctionBody {
     public ClassDetails getClassDetails() {
         return classDetails;
     }
-    
+
+    public FPDetails getFPDetails() {
+        return fpDetails;
+    }
+
     public boolean isClass() {
         return classDetails != null;
     }
+
+    public boolean isFP() { return fpDetails != null; }
     
     public boolean isPrivate() {
         return this.isPrivate;
