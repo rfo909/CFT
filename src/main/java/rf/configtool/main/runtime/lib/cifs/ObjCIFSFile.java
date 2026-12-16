@@ -77,7 +77,7 @@ public class ObjCIFSFile extends Obj {
         return ColList.list().regular("CIFSFile");
     }
   
-    class FunctionLength extends Function {
+    class FunctionLength extends FunctionTainted {
         public String getName() {
             return "length";
         }
@@ -90,7 +90,7 @@ public class ObjCIFSFile extends Obj {
         }
     }
 
-    class FunctionIsFile extends Function {
+    class FunctionIsFile extends FunctionTainted {
         public String getName() {
             return "isFile";
         }
@@ -103,7 +103,7 @@ public class ObjCIFSFile extends Obj {
         }
     }
     
-    class FunctionIsDir extends Function {
+    class FunctionIsDir extends FunctionTainted {
         public String getName() {
             return "isDir";
         }
@@ -116,7 +116,7 @@ public class ObjCIFSFile extends Obj {
         }
     }
     
-    class FunctionExists extends Function {
+    class FunctionExists extends FunctionTainted {
         public String getName() {
             return "exists";
         }
@@ -129,7 +129,7 @@ public class ObjCIFSFile extends Obj {
         }
     }
 
-    class FunctionList extends Function {
+    class FunctionList extends FunctionTainted {
         public String getName() {
             return "list";
         }
@@ -162,7 +162,7 @@ public class ObjCIFSFile extends Obj {
     }
 
     
-    class FunctionCopyFrom extends Function {
+    class FunctionCopyFrom extends FunctionTainted {
         public String getName() {
             return "copyFrom";
         }
@@ -193,7 +193,7 @@ public class ObjCIFSFile extends Obj {
 
     
     
-    class FunctionCopyTo extends Function {
+    class FunctionCopyTo extends FunctionTainted {
         public String getName() {
             return "copyTo";
         }
