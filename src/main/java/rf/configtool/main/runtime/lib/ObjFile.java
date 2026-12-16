@@ -42,17 +42,7 @@ import java.util.List;
 import rf.configtool.main.Ctx;
 import rf.configtool.main.SoftErrorException;
 import rf.configtool.main.Stdio;
-import rf.configtool.main.runtime.ColList;
-import rf.configtool.main.runtime.Function;
-import rf.configtool.main.runtime.IsSynthesizable;
-import rf.configtool.main.runtime.Obj;
-import rf.configtool.main.runtime.Value;
-import rf.configtool.main.runtime.ValueBinary;
-import rf.configtool.main.runtime.ValueBoolean;
-import rf.configtool.main.runtime.ValueInt;
-import rf.configtool.main.runtime.ValueList;
-import rf.configtool.main.runtime.ValueObj;
-import rf.configtool.main.runtime.ValueString;
+import rf.configtool.main.runtime.*;
 import rf.configtool.root.shell.FileSet;
 import rf.configtool.root.shell.Arg;
 import rf.configtool.util.Encrypt;
@@ -320,7 +310,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionExists extends Function {
+    class FunctionExists extends FunctionTainted {
         public String getName() {
             return "exists";
         }
@@ -333,7 +323,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionName extends Function {
+    class FunctionName extends FunctionTainted {
         public String getName() {
             return "name";
         }
@@ -347,7 +337,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionPath extends Function {
+    class FunctionPath extends FunctionTainted {
         public String getName() {
             return "path";
         }
@@ -361,7 +351,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionLength extends Function {
+    class FunctionLength extends FunctionTainted {
         public String getName() {
             return "length";
         }
@@ -374,7 +364,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionDelete extends Function {
+    class FunctionDelete extends FunctionTainted {
         public String getName() {
             return "delete";
         }
@@ -406,7 +396,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
 
 
 
-    class FunctionCreate extends Function {
+    class FunctionCreate extends FunctionTainted {
         public String getName() {
             return "create";
         }
@@ -443,7 +433,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionAppend extends Function {
+    class FunctionAppend extends FunctionTainted {
         public String getName() {
             return "append";
         }
@@ -485,7 +475,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionRead extends Function {
+    class FunctionRead extends FunctionTainted {
         public String getName() {
             return "read";
         }
@@ -525,7 +515,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionDir extends Function {
+    class FunctionDir extends FunctionTainted {
         public String getName() {
             return "dir";
         }
@@ -540,7 +530,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionLastModified extends Function {
+    class FunctionLastModified extends FunctionTainted {
         public String getName() {
             return "lastModified";
         }
@@ -555,7 +545,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
     }
     
 
-    class FunctionHash extends Function {
+    class FunctionHash extends FunctionTainted {
         public String getName() {
             return "hash";
         }
@@ -596,7 +586,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionMore extends Function {
+    class FunctionMore extends FunctionTainted {
         public String getName() {
             return "more";
         }
@@ -656,7 +646,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
     }
     
     
-    class FunctionUncompress extends Function {
+    class FunctionUncompress extends FunctionTainted {
         public String getName() {
             return "uncompress";
         }
@@ -697,7 +687,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionConvertCompressed extends Function {
+    class FunctionConvertCompressed extends FunctionTainted {
         public String getName() {
             return "convertCompressed";
         }
@@ -720,7 +710,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionCopyFrom extends Function {
+    class FunctionCopyFrom extends FunctionTainted {
         public String getName() {
             return "copyFrom";
         }
@@ -767,7 +757,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
     }
 
 
-    class FunctionCopyTo extends Function {
+    class FunctionCopyTo extends FunctionTainted {
         public String getName() {
             return "copyTo";
         }
@@ -810,7 +800,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
         }
     }
     
-    class FunctionMove extends Function {
+    class FunctionMove extends FunctionTainted {
         public String getName() {
             return "move";
         }
@@ -844,7 +834,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionHex extends Function {
+    class FunctionHex extends FunctionTainted {
         public String getName() {
             return "hex";
         }
@@ -945,7 +935,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
     } 
 
     
-    class FunctionReadBytes extends Function {
+    class FunctionReadBytes extends FunctionTainted {
         public String getName() {
             return "readBytes";
         }
@@ -977,7 +967,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
     } 
 
     
-    class FunctionEncoding extends Function {
+    class FunctionEncoding extends FunctionTainted {
         public String getName() {
             return "encoding";
         }
@@ -1036,7 +1026,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
 
     
 
-    class FunctionTail extends Function {
+    class FunctionTail extends FunctionTainted {
         public String getName() {
             return "tail";
         }
@@ -1098,7 +1088,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
     
 
     
-    class FunctionHead extends Function {
+    class FunctionHead extends FunctionTainted {
         public String getName() {
             return "head";
         }
@@ -1173,7 +1163,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
     }
     
 
-    class FunctionReadBinary extends Function {
+    class FunctionReadBinary extends FunctionTainted {
         public String getName() {
             return "readBinary";
         }
@@ -1221,7 +1211,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
     }
     
 
-    class FunctionBinaryCreate extends Function {
+    class FunctionBinaryCreate extends FunctionTainted {
         public String getName() {
             return "binaryCreate";
         }
@@ -1249,7 +1239,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
     }
     
 
-    class FunctionBinaryAppend extends Function {
+    class FunctionBinaryAppend extends FunctionTainted {
         public String getName() {
             return "binaryAppend";
         }
@@ -1279,7 +1269,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
         }
     }
     
-    class FunctionVerify extends Function {
+    class FunctionVerify extends FunctionTainted {
         public String getName() {
             return "verify";
         }
@@ -1397,7 +1387,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
     }
     
     
-    class FunctionEncrypt extends Function {
+    class FunctionEncrypt extends FunctionTainted {
         public String getName() {
             return "encrypt";
         }
@@ -1411,7 +1401,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
     }
     
 
-    class FunctionDecrypt extends Function {
+    class FunctionDecrypt extends FunctionTainted {
         public String getName() {
             return "decrypt";
         }
@@ -1424,7 +1414,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
         }
     }
     
-    class FunctionGetTimes extends Function {
+    class FunctionGetTimes extends FunctionTainted {
         public String getName() {
             return "getTimes";
         }
@@ -1449,7 +1439,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
     }
     
 
-    class FunctionSetTimes extends Function {
+    class FunctionSetTimes extends FunctionTainted {
         public String getName() {
             return "setTimes";
         }
@@ -1475,7 +1465,7 @@ public class ObjFile extends Obj implements IsSynthesizable {
     }
  
     
-    class FunctionTouch extends Function {
+    class FunctionTouch extends FunctionTainted {
         public String getName() {
             return "touch";
         }

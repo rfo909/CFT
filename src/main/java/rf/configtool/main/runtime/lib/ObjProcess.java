@@ -31,16 +31,7 @@ import rf.configtool.main.Ctx;
 import rf.configtool.main.FunctionState;
 import rf.configtool.main.Stdio;
 import rf.configtool.main.StdioVirtual;
-import rf.configtool.main.runtime.ColList;
-import rf.configtool.main.runtime.Function;
-import rf.configtool.main.runtime.Obj;
-import rf.configtool.main.runtime.Value;
-import rf.configtool.main.runtime.ValueBoolean;
-import rf.configtool.main.runtime.ValueInt;
-import rf.configtool.main.runtime.ValueList;
-import rf.configtool.main.runtime.ValueNull;
-import rf.configtool.main.runtime.ValueObj;
-import rf.configtool.main.runtime.ValueString;
+import rf.configtool.main.runtime.*;
 import rf.configtool.parsetree.Expr;
 
 /**
@@ -255,7 +246,7 @@ public class ObjProcess extends Obj {
         }
     }
     
-    class FunctionOutput extends Function {
+    class FunctionOutput extends FunctionTainted {
         public String getName() {
             return "output";
         }
@@ -271,7 +262,7 @@ public class ObjProcess extends Obj {
     }
 
     
-    class FunctionHasOutput extends Function {
+    class FunctionHasOutput extends FunctionTainted {
         public String getName() {
             return "hasOutput";
         }
@@ -286,7 +277,7 @@ public class ObjProcess extends Obj {
     }
     
 
-    class FunctionSendLine extends Function {
+    class FunctionSendLine extends FunctionTainted {
         public String getName() {
             return "sendLine";
         }
@@ -303,7 +294,7 @@ public class ObjProcess extends Obj {
         }
     }
     
-    class FunctionClose extends Function {
+    class FunctionClose extends FunctionTainted {
         public String getName() {
             return "close";
         }
@@ -320,7 +311,7 @@ public class ObjProcess extends Obj {
     }
     
 
-    class FunctionIsAlive extends Function {
+    class FunctionIsAlive extends FunctionTainted {
         public String getName() {
             return "isAlive";
         }
@@ -338,7 +329,7 @@ public class ObjProcess extends Obj {
     }
     
 
-    class FunctionIsDone extends Function {
+    class FunctionIsDone extends FunctionTainted {
         public String getName() {
             return "isDone";
         }
@@ -356,7 +347,7 @@ public class ObjProcess extends Obj {
     }
     
 
-    class FunctionExitValue extends Function {
+    class FunctionExitValue extends FunctionTainted {
         public String getName() {
             return "exitValue";
         }
@@ -374,7 +365,7 @@ public class ObjProcess extends Obj {
         }
     }
     
-    class FunctionWait extends Function {
+    class FunctionWait extends FunctionTainted {
         public String getName() {
             return "wait";
         }
@@ -395,7 +386,7 @@ public class ObjProcess extends Obj {
         }
     }
     
-    class FunctionData extends Function {
+    class FunctionData extends FunctionTainted {
         public String getName() {
             return "data";
         }
@@ -410,7 +401,7 @@ public class ObjProcess extends Obj {
         }
     }
     
-    class FunctionIsBlockedOnInputSince extends Function {
+    class FunctionIsBlockedOnInputSince extends FunctionTainted {
         public String getName() {
             return "isBlockedOnInputSince";
         }

@@ -137,7 +137,7 @@ public class ObjRow extends Obj implements IsSynthesizable {
     }
 
 
-    class FunctionFile extends Function {
+    class FunctionFile extends FunctionTainted {
         public String getName() {
             return "file";
         }
@@ -159,7 +159,7 @@ public class ObjRow extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionDir extends Function {
+    class FunctionDir extends FunctionTainted {
         public String getName() {
             return "dir";
         }

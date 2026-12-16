@@ -20,11 +20,7 @@ package rf.configtool.main.runtime.lib;
 import java.util.List;
 
 import rf.configtool.main.Ctx;
-import rf.configtool.main.runtime.ColList;
-import rf.configtool.main.runtime.Function;
-import rf.configtool.main.runtime.Obj;
-import rf.configtool.main.runtime.Value;
-import rf.configtool.main.runtime.ValueObj;
+import rf.configtool.main.runtime.*;
 
 public class ObjFiles extends Obj {
     
@@ -62,7 +58,7 @@ public class ObjFiles extends Obj {
     
      
     
-    class FunctionDateSort extends Function {
+    class FunctionDateSort extends FunctionTainted {
         public String getName() {
             return "DateSort";
         }
@@ -80,7 +76,7 @@ public class ObjFiles extends Obj {
     }
     
 
-    class FunctionLineReader extends Function {
+    class FunctionLineReader extends FunctionTainted {
         public String getName() {
             return "LineReader";
         }
@@ -104,7 +100,7 @@ public class ObjFiles extends Obj {
         }
     }
     
-    class FunctionFilterReader extends Function {
+    class FunctionFilterReader extends FunctionTainted {
         public String getName() {
             return "FilterReader";
         }

@@ -22,12 +22,7 @@ import java.lang.reflect.Method;
 import java.util.List;
 
 import rf.configtool.main.Ctx;
-import rf.configtool.main.runtime.ColList;
-import rf.configtool.main.runtime.Function;
-import rf.configtool.main.runtime.Obj;
-import rf.configtool.main.runtime.Value;
-import rf.configtool.main.runtime.ValueObj;
-import rf.configtool.main.runtime.ValueString;
+import rf.configtool.main.runtime.*;
 
 public class ObjJavaClass extends Obj {
     
@@ -71,7 +66,7 @@ public class ObjJavaClass extends Obj {
         return this;
     }
     
-    class FunctionName extends Function {
+    class FunctionName extends FunctionTainted {
         public String getName() {
             return "name";
         }
@@ -86,7 +81,7 @@ public class ObjJavaClass extends Obj {
     
     
  
-    class FunctionGetMethod extends Function {
+    class FunctionGetMethod extends FunctionTainted {
         public String getName() {
             return "getMethod";
         }
@@ -108,7 +103,7 @@ public class ObjJavaClass extends Obj {
     }
 
     
-    class FunctionGetConstructor extends Function {
+    class FunctionGetConstructor extends FunctionTainted {
         public String getName() {
             return "getConstructor";
         }

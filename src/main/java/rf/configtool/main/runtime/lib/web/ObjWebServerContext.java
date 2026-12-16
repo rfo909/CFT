@@ -107,7 +107,7 @@ public class ObjWebServerContext extends Obj {
     }
 
 
-    class FunctionContext extends Function {
+    class FunctionContext extends FunctionTainted {
         public String getName() {
             return "Context";
         }
@@ -124,7 +124,7 @@ public class ObjWebServerContext extends Obj {
     }
     
     
-    class FunctionGET extends Function {
+    class FunctionGET extends FunctionTainted {
         public String getName() {
             return "GET";
         }
@@ -151,7 +151,7 @@ public class ObjWebServerContext extends Obj {
     }
     
     
-    class FunctionPOST extends Function {
+    class FunctionPOST extends FunctionTainted {
         public String getName() {
             return "POST";
         }
@@ -177,7 +177,7 @@ public class ObjWebServerContext extends Obj {
         }
     }
 
-    class FunctionAddHttpHeader extends Function {
+    class FunctionAddHttpHeader extends FunctionTainted {
         public String getName() {
             return "addHttpHeader";
         }

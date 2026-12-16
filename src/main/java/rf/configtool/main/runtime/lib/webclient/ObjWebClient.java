@@ -60,7 +60,7 @@ public class ObjWebClient extends Obj {
     }
        
     
-    class FunctionGet extends Function {
+    class FunctionGet extends FunctionTainted {
         public String getName() {
             return "Get";
         }

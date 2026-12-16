@@ -22,11 +22,7 @@ import java.io.File;
 import java.util.List;
 
 import rf.configtool.main.Ctx;
-import rf.configtool.main.runtime.ColList;
-import rf.configtool.main.runtime.Function;
-import rf.configtool.main.runtime.Obj;
-import rf.configtool.main.runtime.Value;
-import rf.configtool.main.runtime.ValueObj;
+import rf.configtool.main.runtime.*;
 import rf.configtool.main.runtime.lib.ObjFile;
 
 public class DDWorld extends Obj {
@@ -99,7 +95,7 @@ public class DDWorld extends Obj {
         }
     }
 
-    class FunctionRender extends Function {
+    class FunctionRender extends FunctionTainted {
         public String getName() {
             return "render";
         }

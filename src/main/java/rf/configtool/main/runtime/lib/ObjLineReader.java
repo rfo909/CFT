@@ -25,12 +25,7 @@ import java.util.List;
 
 import rf.configtool.main.Ctx;
 import rf.configtool.main.CtxCloseHook;
-import rf.configtool.main.runtime.ColList;
-import rf.configtool.main.runtime.Function;
-import rf.configtool.main.runtime.Obj;
-import rf.configtool.main.runtime.Value;
-import rf.configtool.main.runtime.ValueNull;
-import rf.configtool.main.runtime.ValueObj;
+import rf.configtool.main.runtime.*;
 
 public class ObjLineReader extends ObjPersistent implements CtxCloseHook {
     
@@ -148,7 +143,7 @@ public class ObjLineReader extends ObjPersistent implements CtxCloseHook {
     }
 
     
-    class FunctionStart extends Function {
+    class FunctionStart extends FunctionTainted {
         public String getName() {
             return "start";
         }
@@ -163,7 +158,7 @@ public class ObjLineReader extends ObjPersistent implements CtxCloseHook {
     }
  
     
-    class FunctionRead extends Function {
+    class FunctionRead extends FunctionTainted {
         public String getName() {
             return "read";
         }

@@ -168,7 +168,7 @@ public class ObjRest extends Obj {
         }
     }
 
-    class FunctionMultipartFile extends Function {
+    class FunctionMultipartFile extends FunctionTainted {
         public String getName() {
             return "multipartFile";
         }
@@ -215,7 +215,7 @@ public class ObjRest extends Obj {
 
 
 
-    class FunctionExecute extends Function {
+    class FunctionExecute extends FunctionTainted {
         public String getName() {
             return "execute";
         }

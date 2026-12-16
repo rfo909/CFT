@@ -213,7 +213,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionSub extends Function {
+    class FunctionSub extends FunctionTainted {
         public String getName() {
             return "sub";
         }
@@ -254,7 +254,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionExists extends Function {
+    class FunctionExists extends FunctionTainted {
         public String getName() {
             return "exists";
         }
@@ -298,7 +298,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
         return (ObjGlob) obj;
     }
 
-    class FunctionFiles extends Function {
+    class FunctionFiles extends FunctionTainted {
         public String getName() {
             return "files";
         }
@@ -327,7 +327,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionFilesCount extends Function {
+    class FunctionFilesCount extends FunctionTainted {
         public String getName() {
             return "filesCount";
         }
@@ -356,7 +356,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionDirs extends Function {
+    class FunctionDirs extends FunctionTainted {
         public String getName() {
             return "dirs";
         }
@@ -385,7 +385,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionCreate extends Function {
+    class FunctionCreate extends FunctionTainted {
         public String getName() {
             return "create";
         }
@@ -409,7 +409,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionDelete extends Function {
+    class FunctionDelete extends FunctionTainted {
         public String getName() {
             return "delete";
         }
@@ -437,7 +437,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionCopy extends Function {
+    class FunctionCopy extends FunctionTainted {
         public String getName() {
             return "copy";
         }
@@ -480,7 +480,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
     }
 
     
-    class FunctionAllFiles extends Function {
+    class FunctionAllFiles extends FunctionTainted {
         public String getName() {
             return "allFiles";
         }
@@ -506,7 +506,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionAllDirs extends Function {
+    class FunctionAllDirs extends FunctionTainted {
         public String getName() {
             return "allDirs";
         }
@@ -580,7 +580,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
 
     }
 
-    class FunctionAllFilesCount extends Function {
+    class FunctionAllFilesCount extends FunctionTainted {
         public String getName() {
             return "allFilesCount";
         }
@@ -669,7 +669,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
 
     }
 
-    class FunctionRun extends Function {
+    class FunctionRun extends FunctionTainted {
         public String getName() {
             return "run";
         }
@@ -684,7 +684,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
     }
 
 
-    class FunctionRunDetach extends Function {
+    class FunctionRunDetach extends FunctionTainted {
         public String getName() {
             return "runDetach";
         }
@@ -698,7 +698,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionRunCapture extends Function {
+    class FunctionRunCapture extends FunctionTainted {
         public String getName() {
             return "runCapture";
         }
@@ -712,7 +712,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionRunCaptureShow extends Function {
+    class FunctionRunCaptureShow extends FunctionTainted {
         public String getName() {
             return "runCaptureShow";
         }
@@ -770,7 +770,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
 
 
 
-    class FunctionRunProcess extends Function {
+    class FunctionRunProcess extends FunctionTainted {
         public String getName() {
             return "runProcess";
         }
@@ -793,7 +793,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
     }
 
 
-    class FunctionShowTree extends Function {
+    class FunctionShowTree extends FunctionTainted {
         public String getName() {
             return "showTree";
         }
@@ -854,7 +854,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
 
 
 
-    class FunctionProtect extends Function {
+    class FunctionProtect extends FunctionTainted {
         public String getName() {
             return "protect";
         }
@@ -873,7 +873,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
     }
     
 
-    class FunctionUnprotect extends Function {
+    class FunctionUnprotect extends FunctionTainted {
         public String getName() {
             return "unprotect";
         }
@@ -892,7 +892,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
     
 
   
-    class FunctionCd extends Function {
+    class FunctionCd extends FunctionTainted {
         public String getName() {
             return "cd";
         }
@@ -907,7 +907,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
     }
     
 
-    class FunctionVerify extends Function {
+    class FunctionVerify extends FunctionTainted {
         public String getName() {
             return "verify";
         }
@@ -927,7 +927,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
     }
     
 
-    class FunctionNewestFile extends Function {
+    class FunctionNewestFile extends FunctionTainted {
         public String getName() {
             return "newestFile";
         }
@@ -963,7 +963,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
     }
 
     
-    class FunctionNewestFiles extends Function {
+    class FunctionNewestFiles extends FunctionTainted {
         public String getName() {
             return "newestFiles";
         }
@@ -1015,7 +1015,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
     
 
     
-    class FunctionStats extends Function {
+    class FunctionStats extends FunctionTainted {
         public String getName() {
             return "stats";
         }
@@ -1046,7 +1046,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
         }
     }
     
-    class FunctionLastModified extends Function {
+    class FunctionLastModified extends FunctionTainted {
         public String getName() {
             return "lastModified";
         }
@@ -1061,7 +1061,7 @@ public class ObjDir extends Obj implements IsSynthesizable {
     }
 
     
-    class FunctionOldFiles extends Function {
+    class FunctionOldFiles extends FunctionTainted {
         public String getName() {
             return "oldFiles";
         }

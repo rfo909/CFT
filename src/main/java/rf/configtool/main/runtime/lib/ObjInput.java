@@ -22,14 +22,7 @@ import java.util.List;
 
 import rf.configtool.main.Ctx;
 import rf.configtool.main.Stdio;
-import rf.configtool.main.runtime.ColList;
-import rf.configtool.main.runtime.Function;
-import rf.configtool.main.runtime.Obj;
-import rf.configtool.main.runtime.Value;
-import rf.configtool.main.runtime.ValueList;
-import rf.configtool.main.runtime.ValueNull;
-import rf.configtool.main.runtime.ValueObj;
-import rf.configtool.main.runtime.ValueString;
+import rf.configtool.main.runtime.*;
 
 /**
  * Persistent object within a session, the persistence part is managed by the global function instantiating
@@ -111,7 +104,7 @@ public class ObjInput extends ObjPersistent {
         }
     }
 
-    class FunctionGet extends Function {
+    class FunctionGet extends FunctionTainted {
         public String getName() {
             return "get";
         }
@@ -182,7 +175,7 @@ public class ObjInput extends ObjPersistent {
     }
 
     
-    class FunctionSetCurr extends Function {
+    class FunctionSetCurr extends FunctionTainted {
         public String getName() {
             return "setCurr";
         }
@@ -196,7 +189,7 @@ public class ObjInput extends ObjPersistent {
         }
     }
 
-    class FunctionClear extends Function {
+    class FunctionClear extends FunctionTainted {
         public String getName() {
             return "clear";
         }
@@ -212,7 +205,7 @@ public class ObjInput extends ObjPersistent {
     }
     
     
-    class FunctionGetHistory extends Function {
+    class FunctionGetHistory extends FunctionTainted {
         public String getName() {
             return "getHistory";
         }
@@ -229,7 +222,7 @@ public class ObjInput extends ObjPersistent {
         }
     }
 
-    class FunctionSetHistory extends Function {
+    class FunctionSetHistory extends FunctionTainted {
         public String getName() {
             return "setHistory";
         }
@@ -247,7 +240,7 @@ public class ObjInput extends ObjPersistent {
         }
     }
     
-    class FunctionGetCurr extends Function {
+    class FunctionGetCurr extends FunctionTainted {
         public String getName() {
             return "getCurr";
         }
@@ -261,7 +254,7 @@ public class ObjInput extends ObjPersistent {
         }
     }
     
-    class FunctionSetCurrCond extends Function {
+    class FunctionSetCurrCond extends FunctionTainted {
         public String getName() {
             return "setCurrCond";
         }

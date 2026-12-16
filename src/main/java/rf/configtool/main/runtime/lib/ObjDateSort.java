@@ -29,14 +29,7 @@ import java.util.List;
 import java.util.StringTokenizer;
 
 import rf.configtool.main.Ctx;
-import rf.configtool.main.runtime.ColList;
-import rf.configtool.main.runtime.Function;
-import rf.configtool.main.runtime.Obj;
-import rf.configtool.main.runtime.Value;
-import rf.configtool.main.runtime.ValueInt;
-import rf.configtool.main.runtime.ValueList;
-import rf.configtool.main.runtime.ValueObj;
-import rf.configtool.main.runtime.ValueString;
+import rf.configtool.main.runtime.*;
 
 /**
  * Sorting lines starting with date/time is typical for processing log files.
@@ -179,7 +172,7 @@ public class ObjDateSort extends Obj {
      * @author roar
      *
      */
-    class FunctionSearch extends Function {
+    class FunctionSearch extends FunctionTainted {
         public String getName() {
             return "search";
         }

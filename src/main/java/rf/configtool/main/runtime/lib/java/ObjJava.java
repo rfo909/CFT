@@ -19,12 +19,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>
 import java.util.List;
 
 import rf.configtool.main.Ctx;
-import rf.configtool.main.runtime.ColList;
-import rf.configtool.main.runtime.Function;
-import rf.configtool.main.runtime.Obj;
-import rf.configtool.main.runtime.Value;
-import rf.configtool.main.runtime.ValueBoolean;
-import rf.configtool.main.runtime.ValueObj;
+import rf.configtool.main.runtime.*;
 
 /**
  * Interface Java objects, constructors and methods, with parameters and return values.
@@ -69,7 +64,7 @@ public class ObjJava extends Obj {
         return this;
     }
     
-    class FunctionForName extends Function {
+    class FunctionForName extends FunctionTainted {
         public String getName() {
             return "forName";
         }
@@ -88,7 +83,7 @@ public class ObjJava extends Obj {
     }
     
     
-    class FunctionNull extends Function {
+    class FunctionNull extends FunctionTainted {
         public String getName() {
             return "Null";
         }
@@ -101,7 +96,7 @@ public class ObjJava extends Obj {
         }
     }
    
-    class FunctionInt extends Function {
+    class FunctionInt extends FunctionTainted {
         public String getName() {
             return "Int";
         }
@@ -116,7 +111,7 @@ public class ObjJava extends Obj {
     }
    
 
-    class FunctionLong extends Function {
+    class FunctionLong extends FunctionTainted {
         public String getName() {
             return "Long";
         }
@@ -130,7 +125,7 @@ public class ObjJava extends Obj {
         }
     }
     
-    class FunctionString extends Function {
+    class FunctionString extends FunctionTainted {
         public String getName() {
             return "String";
         }
@@ -145,7 +140,7 @@ public class ObjJava extends Obj {
     }
    
     
-    class FunctionBoolean extends Function {
+    class FunctionBoolean extends FunctionTainted {
         public String getName() {
             return "Boolean";
         }
@@ -159,7 +154,7 @@ public class ObjJava extends Obj {
         }
     }
    
-    class FunctionObject extends Function {
+    class FunctionObject extends FunctionTainted {
         public String getName() {
             return "Object";
         }

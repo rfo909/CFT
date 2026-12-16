@@ -26,12 +26,7 @@ import java.util.List;
 import java.util.StringTokenizer;
 
 import rf.configtool.main.Ctx;
-import rf.configtool.main.runtime.ColList;
-import rf.configtool.main.runtime.Function;
-import rf.configtool.main.runtime.Obj;
-import rf.configtool.main.runtime.Value;
-import rf.configtool.main.runtime.ValueFloat;
-import rf.configtool.main.runtime.ValueObj;
+import rf.configtool.main.runtime.*;
 
 public class ObjPlot extends Obj {
     
@@ -80,7 +75,7 @@ public class ObjPlot extends Obj {
     }
     
 
-    class FunctionReadCSVFile extends Function {
+    class FunctionReadCSVFile extends FunctionTainted {
         public String getName() {
             return "readCSVFile";
         }
@@ -122,7 +117,7 @@ public class ObjPlot extends Obj {
     
     
     
-    class FunctionPlotTimeline extends Function {
+    class FunctionPlotTimeline extends FunctionTainted {
         public String getName() {
             return "plot";
         }
@@ -212,7 +207,7 @@ public class ObjPlot extends Obj {
         }
     }
     
-    class FunctionMin extends Function {
+    class FunctionMin extends FunctionTainted {
         public String getName() {
             return "min";
         }
@@ -225,7 +220,7 @@ public class ObjPlot extends Obj {
         }
     }
 
-    class FunctionMax extends Function {
+    class FunctionMax extends FunctionTainted {
         public String getName() {
             return "max";
         }
@@ -238,7 +233,7 @@ public class ObjPlot extends Obj {
         }
     }
     
-    class FunctionTypeTimeline extends Function {
+    class FunctionTypeTimeline extends FunctionTainted {
         public String getName() {
             return "typeTimeline";
         }
@@ -252,7 +247,7 @@ public class ObjPlot extends Obj {
         }
     }
     
-    class FunctionTypeXY extends Function {
+    class FunctionTypeXY extends FunctionTainted {
         public String getName() {
             return "typeXY";
         }

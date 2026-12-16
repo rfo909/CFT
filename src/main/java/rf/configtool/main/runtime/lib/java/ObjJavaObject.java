@@ -21,11 +21,7 @@ import java.lang.reflect.Field;
 import java.util.List;
 
 import rf.configtool.main.Ctx;
-import rf.configtool.main.runtime.ColList;
-import rf.configtool.main.runtime.Function;
-import rf.configtool.main.runtime.Obj;
-import rf.configtool.main.runtime.Value;
-import rf.configtool.main.runtime.ValueObj;
+import rf.configtool.main.runtime.*;
 
 public class ObjJavaObject extends Obj {
     
@@ -65,7 +61,7 @@ public class ObjJavaObject extends Obj {
     }
     
 
-    class FunctionGetFieldValue extends Function {
+    class FunctionGetFieldValue extends FunctionTainted {
         public String getName() {
             return "getFieldValue";
         }

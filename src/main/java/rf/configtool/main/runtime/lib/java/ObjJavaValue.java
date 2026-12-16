@@ -20,10 +20,7 @@ package rf.configtool.main.runtime.lib.java;
 import java.util.List;
 
 import rf.configtool.main.Ctx;
-import rf.configtool.main.runtime.ColList;
-import rf.configtool.main.runtime.Function;
-import rf.configtool.main.runtime.Obj;
-import rf.configtool.main.runtime.Value;
+import rf.configtool.main.runtime.*;
 
 public abstract class ObjJavaValue extends Obj {
     
@@ -70,7 +67,7 @@ public abstract class ObjJavaValue extends Obj {
         return this;
     }
     
-    class FunctionValue extends Function {
+    class FunctionValue extends FunctionTainted {
         public String getName() {
             return "value";
         }

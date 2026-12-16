@@ -164,7 +164,7 @@ public class ObjRestApache extends Obj {
 
 
 
-    class FunctionExecute extends Function {
+    class FunctionExecute extends FunctionTainted {
         public String getName() {
             return "execute";
         }

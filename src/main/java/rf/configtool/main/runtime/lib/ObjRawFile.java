@@ -23,19 +23,7 @@ import java.io.FileOutputStream;
 import java.util.List;
 
 import rf.configtool.main.Ctx;
-
-import rf.configtool.main.runtime.ColList;
-import rf.configtool.main.runtime.Function;
-import rf.configtool.main.runtime.IsSynthesizable;
-import rf.configtool.main.runtime.Obj;
-import rf.configtool.main.runtime.Value;
-import rf.configtool.main.runtime.ValueBinary;
-import rf.configtool.main.runtime.ValueBoolean;
-import rf.configtool.main.runtime.ValueNull;
-import rf.configtool.main.runtime.ValueInt;
-import rf.configtool.main.runtime.ValueList;
-import rf.configtool.main.runtime.ValueObj;
-import rf.configtool.main.runtime.ValueString;
+import rf.configtool.main.runtime.*;
 import rf.configtool.root.shell.FileSet;
 import rf.configtool.root.shell.Arg;
 import rf.configtool.util.Encrypt;
@@ -88,7 +76,7 @@ public class ObjRawFile extends Obj implements IsSynthesizable {
     }
     
 
-    class FunctionWrite extends Function {
+    class FunctionWrite extends FunctionTainted {
         public String getName() {
             return "write";
         }
@@ -102,7 +90,7 @@ public class ObjRawFile extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionRead extends Function {
+    class FunctionRead extends FunctionTainted {
         public String getName() {
             return "read";
         }
@@ -114,7 +102,7 @@ public class ObjRawFile extends Obj implements IsSynthesizable {
         }
     }
 
-    class FunctionClose extends Function {
+    class FunctionClose extends FunctionTainted {
         public String getName() {
             return "close";
         }

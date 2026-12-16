@@ -60,7 +60,7 @@ public class ObjJobs extends Obj {
     }
 
  
-    class FunctionAdd extends Function {
+    class FunctionAdd extends FunctionTainted {
         public String getName() {
             return "add";
         }
@@ -86,7 +86,7 @@ public class ObjJobs extends Obj {
     }
     
     
-    class FunctionNamesRunning extends Function {
+    class FunctionNamesRunning extends FunctionTainted {
         public String getName() {
             return "namesRunning";
         }
@@ -107,7 +107,7 @@ public class ObjJobs extends Obj {
 
     }        
 
-    class FunctionNamesCompleted extends Function {
+    class FunctionNamesCompleted extends FunctionTainted {
         public String getName() {
             return "namesCompleted";
         }
@@ -128,7 +128,7 @@ public class ObjJobs extends Obj {
 
     }        
 
-    class FunctionGetCompleted extends Function {
+    class FunctionGetCompleted extends FunctionTainted {
         public String getName() {
             return "getCompleted";
         }
@@ -148,7 +148,7 @@ public class ObjJobs extends Obj {
     }
     
     
-    class FunctionGetRunning extends Function {
+    class FunctionGetRunning extends FunctionTainted {
         public String getName() {
             return "getRunning";
         }
@@ -168,7 +168,7 @@ public class ObjJobs extends Obj {
     }
   
     
-    class FunctionDeleteCompleted extends Function {
+    class FunctionDeleteCompleted extends FunctionTainted {
         public String getName() {
             return "deleteCompleted";
         }
@@ -187,7 +187,7 @@ public class ObjJobs extends Obj {
     }        
     
     
-    class FunctionGet extends Function {
+    class FunctionGet extends FunctionTainted {
         public String getName() {
             return "get";
         }

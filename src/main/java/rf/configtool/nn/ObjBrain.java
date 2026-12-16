@@ -254,7 +254,7 @@ public class ObjBrain extends Obj {
 
 
 
-    class FunctionExport extends Function {
+    class FunctionExport extends FunctionTainted {
         public String getName() {
             return "export";
         }

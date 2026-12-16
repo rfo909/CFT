@@ -58,7 +58,7 @@ public class ObjWeb extends Obj {
         return this;
     }
     
-    class FunctionServer extends Function {
+    class FunctionServer extends FunctionTainted {
         public String getName() {
             return "Server";
         }

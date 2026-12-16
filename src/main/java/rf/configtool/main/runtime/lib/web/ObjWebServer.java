@@ -27,14 +27,7 @@ import java.util.List;
 
 import rf.configtool.main.CFTCallStackFrame;
 import rf.configtool.main.Ctx;
-import rf.configtool.main.runtime.ColList;
-import rf.configtool.main.runtime.Function;
-import rf.configtool.main.runtime.Obj;
-import rf.configtool.main.runtime.Value;
-import rf.configtool.main.runtime.ValueBinary;
-import rf.configtool.main.runtime.ValueList;
-import rf.configtool.main.runtime.ValueObj;
-import rf.configtool.main.runtime.ValueString;
+import rf.configtool.main.runtime.*;
 import rf.configtool.main.runtime.lib.ObjClosure;
 import rf.configtool.main.runtime.lib.ObjFile;
 import rf.configtool.main.runtime.lib.ObjPersistent;
@@ -160,7 +153,7 @@ public class ObjWebServer extends ObjPersistent {
         return this;
     }
     
-    class FunctionRootContext extends Function {
+    class FunctionRootContext extends FunctionTainted {
         public String getName() {
             return "RootContext";
         }
@@ -173,7 +166,7 @@ public class ObjWebServer extends ObjPersistent {
         }
     }
 
-    class FunctionSetServerLogFile extends Function {
+    class FunctionSetServerLogFile extends FunctionTainted {
         public String getName() {
             return "setServerLogFile";
         }

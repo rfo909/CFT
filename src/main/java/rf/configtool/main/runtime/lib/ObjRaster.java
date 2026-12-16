@@ -27,13 +27,7 @@ import java.util.List;
 import java.util.StringTokenizer;
 
 import rf.configtool.main.Ctx;
-import rf.configtool.main.runtime.ColList;
-import rf.configtool.main.runtime.Function;
-import rf.configtool.main.runtime.Obj;
-import rf.configtool.main.runtime.Value;
-import rf.configtool.main.runtime.ValueFloat;
-import rf.configtool.main.runtime.ValueInt;
-import rf.configtool.main.runtime.ValueObj;
+import rf.configtool.main.runtime.*;
 import rf.configtool.main.runtime.lib.ObjColor;
 import rf.configtool.main.runtime.lib.ObjFile;
 import rf.configtool.main.runtime.lib.RasterImage;
@@ -86,7 +80,7 @@ public class ObjRaster extends Obj {
         return this;
     }
 
-    class FunctionLoad extends Function {
+    class FunctionLoad extends FunctionTainted {
         public String getName() {
             return "load";
         }
@@ -201,7 +195,7 @@ public class ObjRaster extends Obj {
     }
     
  
-    class FunctionSave extends Function {
+    class FunctionSave extends FunctionTainted {
         public String getName() {
             return "save";
         }
