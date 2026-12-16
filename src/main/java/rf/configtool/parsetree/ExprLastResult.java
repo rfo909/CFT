@@ -49,6 +49,8 @@ public class ExprLastResult extends ExprCommon {
     
     
     public Value resolve (Ctx ctx) throws Exception {
+        if (ctx.getFPMode().isPureMode()) throw new Exception("in PURE mode, can not access last result");
+
         if (pos==null) {
             Value v = ctx.getObjGlobal().getRoot().getLastResult();
             if (v==null) return new ValueNull();

@@ -74,7 +74,7 @@ Requiring the use of special functions ("DO") means a single intercept point for
 
 When adapting CFT to a two-mode paradigm of pure versus impure, and reusing existing code base, we need to tag all system objects member functions that access the system or environment, with a *tainted* flag.
 
-The existing CFT script code base is presumed pure, which means we can call such functions from "pure" functions.
+The existing CFT script code base is presumed pure, which means we can call such functions from "pure" functions. This assumptions holds up until trying to invoke an object member function that is marked as *tainted*, which generates an error.
 
 When defining new functions, we may add a modifier to the function, identifying it as a "PURE" function or a "DO" function. 
 
@@ -91,7 +91,7 @@ To enter "pure mode" then follows from calling a pure function.
 
 ### Standard-mode
 
-CFT code invoked from the shell, runs in "standard-mode". This means everything works as before.
+CFT code invoked from the shell, runs in "standard-mode". This means everything works as before. See class rf.configtool.main.FPMode.java.
 
 ### Pure mode
 

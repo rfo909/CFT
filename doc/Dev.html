@@ -22,12 +22,18 @@ the call tree.
 Dir() only works with string if in PURE mode. Also, Date() returns
 static value in PURE mode (not current datetime).
 </p>
-<pre>
-Completed parsetree/*
-Completed ObjGlobal, ObjTerm
-Completed in lib/: cifs, db
-Completed ObjCIFS, ObjSys, ObjUtil
-</pre>
+<p>
+In total tagged 192 member functions (out of 635) as tainted, by
+extending FunctionTainted instead of Function.
+</p>
+<p>
+Even objects not available for create may still be passed to
+the PURE functions, as parameters or return values from DO functions,
+so we have tagged member functions inside ALL objects ("extends Obj")
+</p>
+<p>
+See Functional.md
+</p>
 
 <h3>4.5.0 2026-07-17 web client</h3>
 <p>

@@ -49,6 +49,8 @@ public class ExprSpawnProcess extends ExprCommon {
     }
 
     public Value resolve (Ctx ctx) throws Exception {
+        if (ctx.getFPMode().isPureMode()) throw new Exception("in PURE mode, can not spawn process");
+
         Value d = exprDict.resolve(ctx);
         Value oc = null;
         if (onChangeLambdaOrClosure != null) oc=onChangeLambdaOrClosure.resolve(ctx);

@@ -17,6 +17,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>
 
 package rf.configtool.root;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import rf.configtool.main.*;
@@ -53,18 +54,43 @@ public class ScriptState {
         return objGlobal;
     }
     
-    public Value invokeFunction (Stdio stdio, CFTCallStackFrame caller, String func, List<Value> params, FPMode fpMode) throws Exception {
+    public Value invokeFunction (Stdio stdio, CFTCallStackFrame caller, String func, List<Value> params, Ctx ctx) throws Exception {
 
-      // Code lookup
-      FunctionBody codeLines=objGlobal.getCurrScriptCode().getFunctionBody(func);
-      if (codeLines != null) {
-          // execute code line
-          Runtime rt=new Runtime(objGlobal);
-          Value v = rt.processFunction(stdio, caller, codeLines, new FunctionState(func,params), fpMode);
-          return v;
-      }
-      
-      throw new Exception("Unknown symbol '" + func + "'");
+        FunctionBody codeLines=objGlobal.getCurrScriptCode().getFunctionBody(func);
+        if (codeLines==null) throw new Exception("Unknown symbol '" + func + "'");
+
+        // Functional considerations (2026-12 RFO) - copy from ExprLookupOrCall
+        FPMode currentFPMode = ctx.getFPMode();
+        FPDetails functionFPDetails = codeLines.getFPDetails();  // null if not defined
+
+        // Must also decide the FPMode to run the function under
+        FPMode targetFPMode = currentFPMode;
+
+        if (functionFPDetails != null) {
+            if (functionFPDetails.isDoFunction()) targetFPMode=new FPMode(false);
+            else if (functionFPDetails.isPureFunction()) targetFPMode=new FPMode(true);
+        }
+
+        // Check for invalid transitions
+        if (currentFPMode.isPureMode() && targetFPMode.isDoMode()) {
+            // valid transtion, must copy parameters
+            List<Value> copiedValues=new ArrayList<Value>();
+            for (Value x : params) {
+                copiedValues.add(x.createClone(ctx));
+            }
+            params=copiedValues;
+        } else if (currentFPMode.isDoMode() && targetFPMode.isPureMode()) {
+            throw new Exception("in DO-mode: can not call PURE function");
+        } else if (currentFPMode.isDoMode() && targetFPMode.isDoMode()) {
+            throw new Exception("in DO-mode: can not call DO-function");
+        }
+
+
+      // execute code line
+      Runtime rt=new Runtime(objGlobal);
+      Value v = rt.processFunction(stdio, caller, codeLines, new FunctionState(func,params), targetFPMode);
+      return v;
+
     }
 
 
