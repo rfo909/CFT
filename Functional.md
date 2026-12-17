@@ -62,7 +62,7 @@ From this a concept of a "two-mode" system grew.
 
 ## PURE vs DO
 
-CFT is extended into creating functions of two types, "pure" and "do"-
+CFT is extended into creating functions of two types, "pure" and "do".
 
 A pure function is one which does not interact with the outside world, other than logging and
 print to screen, neither of which affect decisions made by pure code.
@@ -107,7 +107,7 @@ In order to protect pure mode against interacting with the environment, a concep
 is added, as all CFT code eventually ends up calling system object member functions. These
 are written in Java, and are organized into system objects, such as File, Dir and many others.
 
-As of now, CFT contains 635 such member functions, of which 192 have been marked as "tainted",
+As of now, CFT contains a total of *635* such member functions, of which *192* have been marked as "tainted",
 that is, they are not allowed in pure mode. 
 
 This makes it safe calling CFT library code, so long as the CFT functions being called
@@ -202,3 +202,11 @@ The global error() function is fully supported.
 
 SpawnProcess is forbidden.
 
+
+# TODO
+
+- Create a mockup mechanism to override DO functions (in same or other script)
+- Make CFT classes serializable, by omitting closures/lambdas (class methods),
+  preferrably as code that instantiates the class function, then merges
+  in the dictionary created by running the code for the synthesizable parts
+  of the original object.
