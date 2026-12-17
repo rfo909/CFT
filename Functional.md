@@ -1,108 +1,145 @@
 # Introduction
 
-*2026-12-13 RFO*
+*2026-12-17 RFO*
 
 ## "FP-like"
 
-Creating a new language for "functional-like" programming, imperative style. The language is (as CFT) about defining functions, using files as name spaces, and not least, to reuse both system functions and library code.
+CFT was almost "functional", as its code is all about functions, with no global variables,
+apart from the Db2 database, and of course the system functions that operate on external 
+state, mostly files and directories.
 
-The design was inspired by the "pure core, imperative shell" pattern, where the key idea is to have a set of pure functions calling each other, and operating as a predictable "transformer". This means for a given set ofinput parameters, the result should always be the same.
+Having CFT be functionally oriented, has so far meant that there is no risk involved calling
+any function from the library of script files (source files function as name spaces), unless
+interacting with Db2, which is fairly little used, mostly for system settings, remembering
+current project, topic, remote servers, usernames etc.
 
-In order for the pure code to fetch data, perform updates and so on, it returns a "Request-object" to the shell, which (1) executes the action, and then (2) either calls the same function again, with an extended parameter set, or calls another pure function.
+But CFT code frequently works with files, directories and dates.
 
-The central points are
+## Imperative 
 
-- predictability
-- testability
+First of all, there is no contradiction between imperative code with local variables inside
+functions, as long as nobody else can modify those variables. 
 
-Testability follows from the same underpinning that provides predictability:
+Furthermore, there is a cost to having immutable data structures, not least in terms of
+complexity "behind the scenes", so I descided to skip that as well. This means the code 
+inside functions must (as is normal in imperative languages) know what those functions do,
+possibly altering the input data as well as returning something.
 
-- pure code can not ingest data from external world and act on them
+The point is *predictability*, not strict rules about how to get there.
 
-### Extensions
+There will also be stateful objects, like dictionaries, lists and classes. CFT has no
+"class fields" that in essence as global. 
 
-The language will be using imperative style all over. This is based on readability, and the fact that the above guarantee doesn't depend on "FP" syntax.
+CFT also has lambdas and closures, and there is no reason to change this.
 
-The functions will have local variables as needed.
 
-It uses normal iteration, CFT style.
+## Dynamic input
 
-There will be classes, and objects of these with inner state. Lambdas and closures as in CFT. 
+Predictability is when every time we call a function with some parameters, it returns the
+same output. Whether it does this in form of a classic return value, by modifying the input
+data, or throwing an exception, doesn't matter.
 
-Functions are free to modify input parameters, as well as returning arbitrary structures.
+In order to reach this goal, we block the "pure" functions from reading data from the environment.
 
-Immutability is not considered important at any level. When calling a function with an object, if that function modifies the object, that is in traditional FP considered a "side effect". Here it is perfectly okay, and considered a valid way of returning data.
+That's it. Code that can not be influenced by external factors, which includes both random
+generators and system time, depends only on the parameters and the code. 
 
-Exceptions are allowed, and considered a repeatable and valid result, from the standpoint of purity.
+### But ...
 
-Logging is supported throughout all code, because strictly speaking only inputs from the environment may affect the computations, and with it predictability of code execution. 
+Programs need to interact with databases, file systems, other servers, in order to do anything
+useful.
 
-The code operates in two major modes: "PIRE" and "DO" ...
+My design was initially inspired by "pure core, imperative shell". The initial thought was that the
+shell part handles the environment, and the core is the decision maker. Whenever it decides, from
+data, that it needs to load something (or write/update something), it would return to the shell,
+with an "instruction" of what to do, and then be called again, with the additional data.
 
-### Predictability
+In practice, call stacks might be deep, and the "solution" of passing data all the way through
+multiple function calls, to provide something needed deep inside, is messy and puts a mental
+load on the programmer. 
 
-In order for code to be a predictable "transformer" of data the pure functions can not ingest data from the environment. 
+From this a concept of a "two-mode" system grew. 
 
-But after some thought, a two-mode runtime was born.
+## PURE vs DO
 
-Also, in order to use the existing CFT code, we assume that functions not identifies as either "PURE" or "DO", are "possibly-pure".
+CFT is extended into creating functions of two types, "pure" and "do"-
 
-All impurity in CFT comes from the system object member functions. 
+A pure function is one which does not interact with the outside world, other than logging and
+print to screen, neither of which affect decisions made by pure code.
 
-When pure code decides it needs to interact with the environment, it does this via "DO" functions. 
+A do-function on the other hand, is one whose purpose is to interact with the environment.
 
-### DO-functions
+Pure functions call do-functions when they need to fetch data or do write/update.
 
-The semantics of a pure function calling a DO-function is as follows:
+Do-functions are NOT allowed to call pure functions, nor are they allowed to call other
+do-functions. The reason for the latter is complexity in testing.
 
-1. The runtime swithces temporarily into "DO-mode", then executes the DO-function, in the same way it calls any other CFT function
-2. Parameters to DO-functions are copies, not pointers, so a DO-function can not mess up data in pure code 
+The point of a special kind of function ("DO") to access the environment, when reading
+stuff from anywhere, it has to return a data structure. This keeps the pure code
+independent of the source of data.
 
-Logically, DO-functions represent a *time-delayed* parameter, retroactively added to the parameter list of the pure function.
+Do-functions can thus be implemented returning static data, which means our
+layer of do-functions is where we create mockups for testing.
 
-### Testability?
+## CFT library 
 
-Isolating I/O into a special kind of function means we can create mockups for these, when running tests. Such mockups can then return static data. This in turn makes the pure functions predictable.
+CFT has an extensible library of code, which we want to use. It is not written to be
+particularly FP-oriented, and will frequently access files etc.
 
-This is no different from creating the data structures needed for the ordinary parameters of a pure function. 
+In order to do so, CFT is modified into having a current "run-mode", which is one of
+the following:
 
-Key is that pure code only ever works with data, completely disconnected from the source, and is not allowed to call functionality that is marked as "tainted". 
+1. Standard-mode
+2. Pure mode
+3. Do-mode
 
-Requiring the use of special functions ("DO") means a single intercept point for mockups.
+The CFT interactive shell runs in Standard-mode. This means CFT works as before this
+addition. 
 
-# Presumed pure vs Tainted
+The change matters when we define a pure function, and calls it. 
 
-When adapting CFT to a two-mode paradigm of pure versus impure, and reusing existing code base, we need to tag all system objects member functions that access the system or environment, with a *tainted* flag.
+Doing so changes the run mode to pure. The run-mode travels along all calls (Ctx object), 
+so that all code running knows the mode. 
 
-The existing CFT script code base is presumed pure, which means we can call such functions from "pure" functions. This assumptions holds up until trying to invoke an object member function that is marked as *tainted*, which generates an error.
+### Taint
 
-When defining new functions, we may add a modifier to the function, identifying it as a "PURE" function or a "DO" function. 
+In order to protect pure mode against interacting with the environment, a concept of "taint"
+is added, as all CFT code eventually ends up calling system object member functions. These
+are written in Java, and are organized into system objects, such as File, Dir and many others.
 
-To enter "pure mode" then follows from calling a pure function.
+As of now, CFT contains 635 such member functions, of which 192 have been marked as "tainted",
+that is, they are not allowed in pure mode. 
 
-"Pure mode" has the following restrictions:
+This makes it safe calling CFT library code, so long as the CFT functions being called
+don't try to run tainted system functions. 
 
-- a pure function can call a DO-function
-- a DO-function can not call a pure function
-- a pure function can call any ordinary CFT function; the call context inherits the "pure mode" flag, which restricts access to tainted member functions of system objects. This means it is okay to call a function that intends to read from file, but at the moment it does, an exception is thrown.
-- DO-functions also can not call other DO-functions, in order to make them as basic as possible, with regard to mockups.
+In addition to adding taint, we also let some functions execute differently, depending
+on run mode. The global Date() function normally returns a Date object with the current
+date and time, but in pure mode, it instead returns a static date and time. 
 
-# CFT extensions
+Also note that even if the pure code can not create a certain system object, it may still be
+allowed to call untainted functions inside it, since such objects may be passed in
+as parameters, or be return values from do-functions.
 
-### Standard-mode
+## Do-functions
 
-CFT code invoked from the shell, runs in "standard-mode". This means everything works as before. See class rf.configtool.main.FPMode.java.
+When in pure mode, calling do-functions is perfectly valid, but we must prevent accidental
+and unwanted side effects from the do-functions, so all call parameters are cloned.
 
-### Pure mode
+Calling a do-function switches current mode to do-mode. In this mode we can call all CFT
+library code without restrictions, but calling either pure functions or other do-functions, 
+directly or indirectly, is forbidden.
 
-Defining a pure function, and calling it, invokes "pure-mode", which is a call tree flag, and which blocks access to tainted functionality. It can freely call DO-functions to obtain data, as well as do writes and updates.
+## Testability with do-functions
 
-### DO-mode
+In order to test code in a repeatable fashion, in addition to creating static data for
+the initial parameters to the top-level pure functions, we must also create static data for
+the do-functions that are called by the pure code.
 
-Defining and calling a DO-function, invokes "DO-mode", which also travels along the call tree, and has two limitations, as explained previously.
+Logically, do-functions can be seen as providing "time-delayed" input parameters, which travel
+along the call chain to the place where the do-function was called, simply because they
+provide pure data.
 
-- it can not call other DO-functions
-- it can not call pure functions
 
 # Example
 
@@ -130,27 +167,9 @@ Defining and calling a DO-function, invokes "DO-mode", which also travels along 
 /DO getUser
 ```
 
-
-
-# Conclusions
-
-1. The DO functions perform side effects.
-2. With the goal of readability, the DO functions must be written in the same language as the pure function, which ensures using the same data structures as the rest of the code.
-3. There is no "shell", just a "standard-mode". CFT is interactive, and functions as a terminal shell, but there is no shell in the meaning from "functional core, imperative shell" concept. It gets distributed into the DO-functions.
-
-# Extending CFT
-
-The goal is to get up and running quickly, and get hands-on experience with how taint, PURE and DO really works. 
-
-### TODO
-
-- Modify CFT, introduce a flag for  "fp-taint" on all system functions
-- Add support for PURE and DO functions
-- Create runtime check preventing PURE code from calling tainted functions
-
 ### Dir and File
 
-Note that Dir and File objects are pure, with probably just a single member function .name being pure. 
+Note that Dir and File objects are pure, with probably just a single member function name() being pure. 
 
 Since Dir.sub() acts differently when a directory exists, versus not, it is tainted. In order for 
 pure code to work with paths, it must do so using strings. It may in turn wrap the string as
@@ -161,10 +180,10 @@ which enjoy the full capabilities of these objects.
 
 Also note that a Date instance may be pure, offering functions for analyzing and formatting, as well
 as creating new dates using the Duration inner object. But creating a Date object is tainted, as it
-by default creates one with current date and time, which is impure.
+by default creates one with current date and time, which is impure. 
 
-We may want to move Duration out from Date, and make a second Date() function (ObjGlobal) that creates
-a static date, like 1900-01-01 etc.
+The solution having the Date() function detect when it is run in a pure mode, and create
+a Date object with a static date.
 
 ### Classes
 

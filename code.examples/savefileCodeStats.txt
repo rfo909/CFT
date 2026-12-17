@@ -39,6 +39,9 @@ JavaFiles->f
 JFind("extends Function")     
 /JavaFunctions
 
+JFind("extends FunctionTainted")
+/JavaFunctionsTainted
+
 JFind("extends ShellCommand")
 /ShellCommands
 
@@ -69,9 +72,15 @@ ScriptFiles->f
 		@ Script code:      <<ScriptLines>> lines
 		@ Java code:        <<JavaLines>> lines
 		@ Functions:        <<JavaFunctions>>
+		@   - tainted:      <<JavaFunctionsTainted>>
+		@   - pure:         <<JavaFunctions-JavaFunctionsTainted>>
 		@ Shell commands:   <<ShellCommands+3+2>>
 		@ Object types:     <<JavaObjectTypes>>
 		@ Value types:      <<JavaValueTypes>>
+		@
+		@ Tainted are java functions interacting with the environment,
+		@ and are forbidden in the "pure" mode. See Tests06 script
+		@ and Functional.md file.
 	).mergeExpr
 /main
 
